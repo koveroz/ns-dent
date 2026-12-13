@@ -1,0 +1,1383 @@
+<!DOCTYPE html>
+<html lang="ru" data-author="on" data-lang="ru">
+<!--
+  NS Dent Clinic — демо-сайт. Сделал Koveroz (koveroz.github.io).
+  Флаги в теге html:
+    data-author="on" — значок «Демо-сайт от Koveroz» справа внизу и строка в подвале; "off" прячет
+  Заглушки: у всего, где нет данных клиники, стоит атрибут data-pending — такой элемент скрыт ОДНИМ правилом CSS.
+  Скрипт снимает data-pending сам, когда данные заполнены в CONFIG (в начале скрипта внизу).
+  Список всего скрытого и что попросить у клиники — TODO.md. Казахские метки [KZ] для непереведённых текстов: ?kz-todo=1
+  Клинические фото «до» размыты, пока посетитель не нажмёт «Показать до» (запоминается до конца сессии: sessionStorage nsd_before).
+-->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- ПЕРЕД ЗАПУСКОМ на домене клиники: убрать noindex, поменять canonical / og:url / og:image на домен клиники -->
+<meta name="robots" content="noindex, nofollow">
+<title>NS Dent Clinic — имплантация и стоматология в Актобе</title>
+<meta name="description" content="Имплантация любой сложности, All-on-4 «зубы за 1 день», своя цифровая лаборатория. Два филиала в Актобе. 5,0 в 2ГИС, 753 отзыва.">
+<link rel="canonical" href="https://koveroz.github.io/ns-dent/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:site_name" content="NS Dent Clinic">
+<meta property="og:title" content="NS Dent Clinic — имплантация любой сложности в Актобе">
+<meta property="og:description" content="All-on-4 «зубы за 1 день», своя цифровая лаборатория, два филиала. 5,0 в 2ГИС.">
+<meta property="og:url" content="https://koveroz.github.io/ns-dent/">
+<meta property="og:image" content="https://koveroz.github.io/ns-dent/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="NS Dent Clinic: Муржанов Н. М. с наградой 2GIS Awards 2026 и надпись «Имплантация любой сложности в Актобе»">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="NS Dent Clinic — имплантация любой сложности в Актобе">
+<meta name="twitter:description" content="All-on-4 «зубы за 1 день», своя цифровая лаборатория, два филиала. 5,0 в 2ГИС.">
+<meta name="twitter:image" content="https://koveroz.github.io/ns-dent/img/og.jpg">
+<meta name="theme-color" content="#1c1915">
+<meta name="author" content="Koveroz">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<script>
+/* до отрисовки, чтобы ничего не мигало: размытие фото «до» (снимается кнопкой на сессию) и отладочные метки [KZ] */
+(function(){var r=document.documentElement,shown=false;try{shown=sessionStorage.getItem('nsd_before')==='1';}catch(e){}if(!shown)r.setAttribute('data-before','blur');try{if(new URLSearchParams(location.search).get('kz-todo')==='1')r.setAttribute('data-kztodo','on');}catch(e){}})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="image" href="img/award-hero.webp" imagesrcset="img/award-hero-620.webp 620w, img/award-hero.webp 941w" imagesizes="(min-width:1024px) 941px, 100vw" fetchpriority="high">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400..700&display=swap" media="print" onload="this.media='all'">
+<!-- антиква — только для одной цитаты; text= грузит лишь нужные буквы (≈5 КБ) -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500&display=swap&text=%20%2C026AGISadrsw%C2%AB%C2%BB%D0%B0%D0%B2%D0%B4%D0%B5%D0%B7%D0%B8%D0%BA%D0%BB%D0%BC%D0%BD%D0%BE%D0%BF%D1%80%D1%81%D1%82%D1%84%D1%85%D1%86%D1%87%D1%88%D1%8B%D1%8D%D1%8F%E2%80%94" media="print" onload="this.media='all'">
+<!-- Часы работы в разметку не добавлены: клиника их пока не дала. Когда даст — добавить в оба Dentist:
+     "openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday",...],"opens":"09:00","closes":"20:00"}]
+     Рейтинг 5,0 / 753 — карточка филиала на Молдагуловой в 2ГИС (12.12.2026), поэтому стоит только у него. -->
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":["Dentist","MedicalClinic"],"@id":"https://koveroz.github.io/ns-dent/#moldagulova","name":"NS Dent Clinic","description":"Имплантация любой сложности, All-on-4, цифровое протезирование в собственной лаборатории.","url":"https://koveroz.github.io/ns-dent/","image":"https://koveroz.github.io/ns-dent/img/og.jpg","logo":"https://koveroz.github.io/ns-dent/img/favicon.svg","telephone":"+77470939232","medicalSpecialty":"Dentistry","currenciesAccepted":"KZT","address":{"@type":"PostalAddress","streetAddress":"проспект Алии Молдагуловой, 30Б/1","addressLocality":"Актобе","addressCountry":"KZ"},"geo":{"@type":"GeoCoordinates","latitude":50.290466,"longitude":57.158268},"hasMap":"https://2gis.kz/aktobe/firm/70000001051174678","aggregateRating":{"@type":"AggregateRating","ratingValue":"5.0","reviewCount":"753","bestRating":"5","worstRating":"1"},"sameAs":["https://www.instagram.com/ns.dent.clinic_aktobe/","https://2gis.kz/aktobe/firm/70000001051174678"]},
+{"@type":["Dentist","MedicalClinic"],"@id":"https://koveroz.github.io/ns-dent/#tauelsizdik","name":"NS Dent Clinic — филиал на Тауелсиздик","url":"https://koveroz.github.io/ns-dent/#branches","image":"https://koveroz.github.io/ns-dent/img/og.jpg","telephone":"+77470939232","medicalSpecialty":"Dentistry","address":{"@type":"PostalAddress","streetAddress":"проспект Тауелсиздик, 24","addressLocality":"Актобе","addressCountry":"KZ"},"geo":{"@type":"GeoCoordinates","latitude":50.27182,"longitude":57.153666},"parentOrganization":{"@id":"https://koveroz.github.io/ns-dent/#moldagulova"},"sameAs":["https://www.instagram.com/ns.dent.clinic_batys_aktobe/"]}
+]}
+</script>
+<style>
+/* ===== Токены ===== */
+:root{
+  /* цвет: тёплый тёмный + крем, один акцент — золото логотипа */
+  --bg:#1c1915;          /* основной тёмный, тёплый */
+  --bg-2:#25221d;
+  --line:#3d382f;        /* разделители на тёмном */
+  --text:#f4efe6;        /* на --bg 15,3:1 */
+  --muted:#b9b0a3;       /* на --bg 8,2:1, на --bg-2 7,4:1 */
+  --gold:#d8b35f;        /* золото логотипа: заливка главной кнопки секции; текст на нём --ink 8,8:1 */
+  --gold-hi:#e6c77e;
+  --cream:#f3eee4;
+  --cream-2:#ebe4d6;
+  --ink:#1c1915;         /* на креме 15,1:1 */
+  --ink-muted:#5d5448;   /* на креме 6,4:1 */
+  --gold-ink:#7a5c19;    /* золото для текста и линий на креме 5,4:1 */
+  --line-l:#1c191524;    /* разделители на креме */
+  /* форма: одно скругление на весь сайт */
+  --r:6px;
+  /* отступы: шаг 4/8 */
+  --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:48px;--s8:64px;--s9:96px;--s10:128px;
+  --pad:clamp(20px,5vw,48px);
+  --max:1200px;
+  /* шрифт: шкала ≈1,33, плавная */
+  --t-xs:13px;--t-sm:14px;
+  --t-base:clamp(16px,.2vw + 15.3px,17px);
+  --t-lg:clamp(18px,.45vw + 16.3px,21px);
+  --t-h3:clamp(20px,.7vw + 17.4px,26px);
+  --t-h2:clamp(30px,2.5vw + 20.6px,54px);
+  --t-h1:clamp(36px,2.9vw + 27px,68px);
+  /* движение */
+  --ease:cubic-bezier(.2,.7,.2,1);--e:cubic-bezier(.2,.7,.2,1);--fast:.15s;--mid:.25s;
+  --bar:0px;
+  --sans:"Onest","Onest Fallback",system-ui,sans-serif;
+  --serif:"Cormorant Garamond",Georgia,serif;
+}
+/* запасной шрифт подогнан под размеры Onest: текст не прыгает, когда шрифт догрузится */
+@font-face{font-family:"Onest Fallback";src:local("Arial");font-weight:100 500;size-adjust:106%;ascent-override:93%;descent-override:30%;line-gap-override:0%}
+@font-face{font-family:"Onest Fallback";src:local("Arial Bold"),local("Arial-BoldMT");font-weight:600 900;size-adjust:100%;ascent-override:97%;descent-override:31%;line-gap-override:0%}
+
+/* ЗАГЛУШКИ: всё, где нет данных клиники, помечено data-pending и скрыто этим правилом.
+   Снял атрибут (или заполнил CONFIG) — блок появился. */
+[data-pending]{display:none!important}
+
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scrollbar-gutter:stable;-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:80px;background:var(--bg)}
+body{margin:0;font:400 var(--t-base)/1.6 var(--sans);color:var(--text);background:var(--bg);-webkit-font-smoothing:antialiased;padding-bottom:var(--bar)}
+img,video{display:block;max-width:100%;height:auto}
+a{color:inherit}
+button{font:inherit;color:inherit}
+h1,h2,h3{margin:0;font-weight:700;text-wrap:balance}
+h1{font-size:var(--t-h1);line-height:1.02;letter-spacing:-.032em}
+h2{font-size:var(--t-h2);line-height:1.08;letter-spacing:-.024em}
+h3{font-size:var(--t-h3);line-height:1.25;letter-spacing:-.012em;font-weight:600}
+p{margin:0;text-wrap:pretty}
+.wrap{max-width:calc(var(--max) + 2*var(--pad));margin:0 auto;padding:0 var(--pad)}
+.sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.nw{white-space:nowrap}
+.skip{position:absolute;left:-9999px}
+.skip:focus{left:12px;top:12px;z-index:100;background:var(--cream);color:var(--ink);padding:8px 12px;border-radius:var(--r)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:2px}
+.light :focus-visible,.light2 :focus-visible{outline-color:var(--ink)}
+.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+
+/* казахская версия: метки непереведённого — только для проверки (?kz-todo=1) */
+html[data-kztodo="on"][data-lang="kk"] [data-kk-todo]::before{content:"[KZ] ";font-weight:700;color:var(--gold)}
+
+/* ===== Кнопки и ссылки ===== */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:var(--r);font:600 16px/1.1 var(--sans);text-decoration:none;border:0;cursor:pointer;white-space:nowrap;transition:background-color var(--fast) ease,box-shadow var(--fast) ease,transform var(--fast) ease;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.btn:active{transform:scale(.98)}
+.btn-gold{background:var(--gold);color:var(--ink)}
+.btn-line{background:transparent;color:inherit;box-shadow:inset 0 0 0 1px #f4efe666}
+.light .btn-line,.light2 .btn-line{box-shadow:inset 0 0 0 1px #1c191566}
+@media (hover:hover){
+  .btn-gold:hover{background:var(--gold-hi)}
+  .btn-line:hover{box-shadow:inset 0 0 0 1px currentColor}
+}
+.tl{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:600;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.3em;text-decoration-color:#f4efe659;cursor:pointer;transition:text-decoration-color var(--fast) ease}
+.light .tl,.light2 .tl{text-decoration-color:#1c191559}
+.tl .i{width:18px;height:18px;transition:transform var(--fast) var(--ease)}
+@media (hover:hover){.tl:hover{text-decoration-color:currentColor}.tl:hover .i{transform:translateX(3px)}}
+
+/* ===== Шапка ===== */
+.top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;height:64px;gap:8px}
+.logo{display:flex;align-items:center;text-decoration:none;margin-right:auto;min-height:44px}
+.brand{gap:8px}
+.brand .mark{height:46px;width:46px;display:block}
+.brand .word{height:38px;width:auto;aspect-ratio:1016/320;display:block}
+.brand.is-hidden{visibility:hidden}
+@media (max-width:600px){.brand .mark{height:40px;width:40px}.brand .word{height:32px}}
+.nav{display:none;gap:24px;font-size:15px;margin-right:16px}
+.nav a{text-decoration:none;color:var(--muted);padding:10px 0;transition:color var(--fast) ease}
+.nav a:hover{color:var(--text)}
+.top .hd{display:none;min-height:44px;padding:0 18px;font-size:15px}
+/* системный шрифт: иначе ради «Қ» на русской версии грузится казахский набор шрифта */
+.lang{min-width:48px;height:44px;padding:0 10px;border-radius:var(--r);background:transparent;border:1px solid var(--line);font:600 13px/1 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;letter-spacing:.02em;cursor:pointer;touch-action:manipulation}
+.lang:hover{border-color:var(--muted)}
+.burger{display:grid;place-content:center;gap:5px;width:44px;height:44px;border:1px solid var(--line);border-radius:var(--r);background:transparent;cursor:pointer;touch-action:manipulation}
+.burger i{display:block;width:18px;height:1.75px;border-radius:2px;background:var(--text);transition:transform var(--mid) var(--ease),opacity var(--mid) ease}
+.burger[aria-expanded="true"] i:nth-child(1){transform:translateY(6.75px) rotate(45deg)}
+.burger[aria-expanded="true"] i:nth-child(2){opacity:0}
+.burger[aria-expanded="true"] i:nth-child(3){transform:translateY(-6.75px) rotate(-45deg)}
+@media (min-width:560px){.top .hd{display:inline-flex}}
+@media (min-width:1180px){.nav{display:flex}.burger{display:none}}
+
+/* меню на телефоне */
+.menu{position:fixed;left:0;right:0;top:64px;z-index:19;max-height:calc(100vh - 64px);max-height:calc(100dvh - 64px);overflow:auto;overscroll-behavior:contain;background:var(--bg);border-bottom:1px solid var(--line);padding:4px var(--pad) 24px;opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .2s ease,transform .2s var(--ease),visibility 0s linear .2s}
+.menu.open{opacity:1;visibility:visible;transform:none;transition:opacity .2s ease,transform .2s var(--ease)}
+.menu .m{display:flex;align-items:center;min-height:52px;border-bottom:1px solid var(--line);font-weight:500;font-size:18px;text-decoration:none}
+.menu .cta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;margin-top:20px}
+.menu .cta .btn{flex:1 1 100%}
+html.menu-open{overflow:hidden}
+@media (min-width:1180px){.menu{display:none}}
+
+/* ===== Секции ===== */
+.sec{padding-block:var(--sp,clamp(64px,8vw,120px))}
+.light{background:var(--cream);color:var(--ink)}
+.light2{background:var(--cream-2);color:var(--ink)}
+.dark2{background:var(--bg-2)}
+/* ширины строк в em, а не в ch: ch зависит от шрифта и при догрузке Onest переносы прыгали (1ch Onest = 0.665em) */
+.sub{margin-top:var(--s4);font-size:var(--t-lg);line-height:1.5;color:var(--muted);max-width:30.6em}
+.light .sub,.light2 .sub{color:var(--ink-muted)}
+.head-row{display:grid;gap:var(--s4)}
+.cap{margin-top:var(--s3);font-size:var(--t-sm);line-height:1.45;color:var(--muted);max-width:39.9em}
+.light .cap{color:var(--ink-muted)}
+.cta{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s3) var(--s5);margin-top:var(--s6)}
+@media (min-width:900px){
+  .head-row{grid-template-columns:minmax(0,7fr) minmax(0,5fr);align-items:end;column-gap:var(--s7)}
+  .head-row .sub{margin-top:0;justify-self:start}
+}
+
+/* ===== Первый экран ===== */
+.hero{display:grid;grid-template-columns:minmax(0,1fr)}
+.hero-text{padding:var(--s6) var(--pad) var(--s6)}
+.hero h1{max-width:9.9em}
+.lead{margin-top:var(--s5);font-size:var(--t-lg);line-height:1.5;color:var(--muted);max-width:27.9em}
+.hero .cta{margin-top:var(--s6)}
+.call{display:inline-block;padding:12px 0;font-weight:500;color:var(--muted);text-decoration:none}
+.call b{font-weight:600;color:var(--text);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.3em;text-decoration-color:#f4efe659;transition:text-decoration-color var(--fast) ease}
+.call:hover b{text-decoration-color:currentColor}
+.light .call,.light2 .call{color:var(--ink-muted)}
+.light .call b,.light2 .call b{color:var(--ink);text-decoration-color:#1c191559}
+.proof{margin-top:var(--s6);padding-top:var(--s4);border-top:1px solid var(--line);font-size:15px;line-height:1.5;color:var(--muted);max-width:29.3em}
+.proof a{color:var(--text);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.25em;text-decoration-color:#f4efe659}
+.proof a:hover{text-decoration-color:currentColor}
+/* фразы на своей строке: перенос не зависит от шрифта (иначе при догрузке Onest строки прыгали) */
+.lead .solo{display:block}
+@media (max-width:599px){.proof .solo-m{display:block}}
+/* фото: телефон и планшет — под текстом, не выше 45vh; край к тексту мягко затемнён */
+.hero-media{position:relative;margin:0;background:var(--bg)}
+.hero-media img{display:block;width:100%;height:max(min(45vh,100vw),min(75vw,85vh));object-fit:cover;object-position:50% 4%}
+.hero-media::before{content:"";position:absolute;z-index:1;top:0;left:0;right:0;height:min(15vh,34vw);background:linear-gradient(180deg,var(--bg),#1c191500);pointer-events:none}
+.hero-media figcaption{position:relative;z-index:2;padding:var(--s3) var(--pad) 0;font-size:var(--t-sm);line-height:1.4;color:var(--muted);background:var(--bg)}
+@media (max-width:559px){.cta .btn,.contacts .btn{flex:1 1 100%}}
+@media (min-width:600px) and (max-width:1023px){.hero-media img{height:min(75vw,85vh)}}
+@media (min-width:1024px){
+  .hero{grid-template-columns:minmax(var(--pad),1fr) min(calc((100% - 2*var(--pad))*.56),672px) min(calc((100% - 2*var(--pad))*.44),528px) minmax(var(--pad),1fr);min-height:min(calc(100svh - 64px),820px)}
+  .hero-text{grid-column:2;align-self:center;padding:var(--s8) var(--s7) var(--s8) 0}
+  .hero-media{grid-column:3/5;min-height:560px}
+  .hero-media img{position:absolute;inset:0;height:100%;object-position:42% 30%}
+  .hero-media::before{bottom:0;right:auto;width:18%;height:auto;background:linear-gradient(90deg,var(--bg),#1c19158c 30%,#1c191500)}
+  .hero-media figcaption{position:absolute;left:0;bottom:0;max-width:min(80%,30em);padding:var(--s3) var(--s4)}
+}
+
+/* ===== All-on-4 ===== */
+.allon4-grid{display:grid;gap:var(--s7)}
+.ul{text-decoration:underline;text-decoration-color:var(--gold-ink);text-decoration-thickness:.06em;text-underline-offset:.14em;text-decoration-skip-ink:none}
+.list{list-style:none;margin:var(--s6) 0 0;padding:0;max-width:40em}
+.list li{padding:var(--s3) 0;border-top:1px solid var(--line-l)}
+.list li:last-child{border-bottom:1px solid var(--line-l)}
+.pplate{margin-top:var(--s6);display:grid;gap:2px;max-width:40em}
+.pplate>span{font-size:var(--t-sm);color:var(--ink-muted)}
+.pplate b{font-size:clamp(24px,3vw,32px);font-weight:700;letter-spacing:-.02em;line-height:1.2}
+.pplate small{font-size:15px}
+.pplate .note{margin-top:var(--s2)}
+.allon4-media{margin:0}
+.allon4-media img{border-radius:var(--r);width:100%}
+@media (min-width:900px){
+  .allon4-grid{grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--s5);align-items:start}
+  .allon4-text{grid-column:1/8}
+  .allon4-media{grid-column:9/13;margin-top:var(--s2)}
+}
+
+/* ===== Владелец ===== */
+.owner{--sp:clamp(72px,10vw,144px)}
+.owner-grid{display:grid;gap:var(--s7)}
+.owner h2{max-width:10.6em}
+.owner .big{margin-top:var(--s5);font-size:var(--t-lg);line-height:1.55;color:var(--muted);max-width:29.3em}
+.owner .big b{color:var(--text);font-weight:600}
+.quote{margin:0;padding-top:var(--s5);border-top:1px solid var(--gold)}
+.quote p{font:italic 500 clamp(26px,2.4vw,34px)/1.2 var(--serif);color:var(--text);max-width:22ch}
+.quote figcaption{margin-top:var(--s4);font-size:var(--t-sm);color:var(--muted)}
+@media (min-width:900px){
+  .owner-grid{grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--s5);align-items:end}
+  .owner-main{grid-column:1/8}
+  .quote{grid-column:9/13}
+}
+
+/* ===== Врачи ===== */
+.docs-sec{--sp:0 clamp(64px,8vw,112px)}
+.strip-box{--per:1.45;--gap:12px;position:relative;container-type:inline-size;margin-top:var(--s6)}
+.strip{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - (var(--per) - 1)*var(--gap))/var(--per));gap:var(--gap);overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-inline:var(--pad);padding:0 var(--pad) var(--s3);scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.doc{margin:0;scroll-snap-align:start;min-width:0}
+.doc img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:var(--r);background:var(--bg-2)}
+.doc b{display:block;margin-top:var(--s3);font-weight:600;font-size:17px;line-height:1.3}
+.doc figcaption>span{display:block;margin-top:2px;font-size:var(--t-sm);line-height:1.45;color:var(--muted)}
+.doc .role{color:var(--gold);font-weight:500}
+.more{align-self:end;margin:0;padding-bottom:var(--s2);font-size:15px;line-height:1.5;color:var(--muted);scroll-snap-align:start}
+.more b{display:block;color:var(--text);font-weight:600;margin-bottom:var(--s1)}
+@media (min-width:600px){.strip-box{--per:3.4;--gap:16px}}
+/* стрелки ленты: по центру фото (фото 3:4 → центр на 2/3 ширины карточки) */
+.strip-nav{position:absolute;z-index:2;top:38%;top:calc((100cqw - 2*var(--pad) - (var(--per) - 1)*var(--gap))/var(--per)*2/3 - 22px);width:44px;height:44px;display:grid;place-items:center;padding:0;border:0;border-radius:var(--r);background:var(--cream);color:var(--ink);box-shadow:0 2px 10px #0006;cursor:pointer;transition:opacity var(--fast) var(--ease),visibility var(--fast),transform var(--fast) var(--ease),background-color var(--fast) var(--ease)}
+.strip-nav.prev{left:8px}.strip-nav.next{right:8px}
+.strip-nav.prev .i{transform:scaleX(-1)}
+.strip-nav.is-off{opacity:0;visibility:hidden;pointer-events:none}
+.strip-nav:active{transform:scale(.94)}
+@media (hover:hover){.strip-nav:hover{background:#fff}}
+@media (min-width:1000px){
+  .strip-nav{display:none}
+  .strip{grid-auto-flow:row;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-columns:auto;overflow:visible;max-width:calc(var(--max) + 2*var(--pad));margin-inline:auto;gap:var(--s7) var(--s5)}
+}
+
+/* ===== Лаборатория ===== */
+.lab-grid{display:grid;gap:var(--s7)}
+.lab-media{margin:0}
+.lab-media img{border-radius:var(--r);width:100%}
+.steps{list-style:none;counter-reset:s;margin:var(--s6) 0 0;padding:0;max-width:40em}
+.steps li{counter-increment:s;display:grid;grid-template-columns:32px minmax(0,1fr);gap:2px var(--s3);padding:var(--s3) 0;border-top:1px solid var(--line-l)}
+.steps li:last-child{border-bottom:1px solid var(--line-l)}
+.steps li::before{content:counter(s);grid-row:span 2;font-weight:600;color:var(--gold-ink);font-variant-numeric:tabular-nums}
+.steps b{font-weight:600}
+.steps li>span{font-size:15px;color:var(--ink-muted);grid-column:2}
+.tech{margin-top:var(--s5);font-size:15px;color:var(--ink-muted)}
+@media (min-width:900px){
+  .lab-grid{grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--s5);align-items:center}
+  .lab-media{grid-column:1/6}
+  .lab-text{grid-column:7/13}
+}
+
+/* ===== До / после ===== */
+.ba{position:relative;aspect-ratio:3/2;border-radius:var(--r);overflow:hidden;background:var(--bg-2);touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:ew-resize;--pos:20%}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;-webkit-user-drag:none}
+.ba-bw{position:absolute;inset:0;overflow:hidden;clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
+/* клинические фото «до»: размыты, пока не нажали «Показать до» (scale прячет мутный край) */
+.ba-before,.case-ph .bw img{transition:filter var(--mid) var(--ease),transform var(--mid) var(--ease)}
+html[data-before="blur"] .ba-before,html[data-before="blur"] .case-ph .bw img{filter:blur(18px) saturate(.6);transform:scale(1.12)}
+.ba-show{position:absolute;z-index:3;left:var(--s3);top:var(--s3);display:none;align-items:center;min-height:44px;padding:0 var(--s4);border:1px solid #f4efe659;border-radius:var(--r);background:var(--bg);color:var(--text);font:600 var(--t-sm)/1.2 var(--sans);cursor:pointer;touch-action:manipulation;transition:border-color var(--fast) ease}
+.ba-show:hover{border-color:var(--text)}
+.ba-show:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+html[data-before="blur"] .ba-show{display:inline-flex}
+.clin{margin-top:var(--s6);font-size:var(--t-sm);color:var(--muted)}
+.clin+.works-grid{margin-top:var(--s3)}
+.ba-line{position:absolute;top:0;bottom:0;left:var(--pos);width:2px;margin-left:-1px;background:var(--text);pointer-events:none}
+.ba-handle{position:absolute;top:50%;left:var(--pos);width:48px;height:48px;margin:-24px 0 0 -24px;border-radius:50%;background:var(--text);color:var(--ink);display:grid;place-items:center;cursor:ew-resize;touch-action:none}
+.ba-handle .i{width:24px;height:24px}
+.ba-handle:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.ba-l{position:absolute;bottom:var(--s3);font-weight:600;font-size:var(--t-sm);color:var(--text);background:var(--bg);padding:4px 10px;border-radius:var(--r);pointer-events:none}
+.ba-l1{left:var(--s3)}.ba-l2{right:var(--s3)}
+.works-grid{display:grid;gap:var(--s4);margin-top:var(--s6)}
+#ba{margin-top:0}
+.ba-tabs{display:flex;flex-wrap:wrap;gap:0 var(--s5)}
+.ba-tabs button{flex:none;min-height:48px;padding:0;border:0;border-bottom:2px solid transparent;background:none;color:var(--muted);font-weight:500;font-size:15px;text-align:left;cursor:pointer;touch-action:manipulation;transition:color var(--fast) ease,border-color var(--fast) ease}
+.ba-tabs button:hover{color:var(--text)}
+.ba-tabs button[aria-pressed="true"]{color:var(--text);border-bottom-color:var(--gold)}
+@media (min-width:900px){
+  .works-grid{grid-template-columns:minmax(0,8fr) minmax(0,4fr);column-gap:var(--s6);align-items:start}
+  .ba-tabs{flex-direction:column;border-top:1px solid var(--line)}
+  .ba-tabs button{display:flex;align-items:center;min-height:56px;border-bottom:1px solid var(--line);padding-left:var(--s4);border-left:2px solid transparent}
+  .ba-tabs button[aria-pressed="true"]{border-bottom-color:var(--line);border-left-color:var(--gold)}
+  .ba-cap{margin-top:var(--s5)}
+}
+.ba-cap{margin-top:var(--s4);display:grid;gap:2px;min-height:3.4em}
+.ba-cap b{font-weight:600}
+.ba-cap>span{font-size:15px;color:var(--muted)}
+@media (min-width:900px){#ba{aspect-ratio:660/413}}
+
+/* случаи из практики (появятся, когда клиника пришлёт данные) */
+.cases{margin-top:var(--s8)}
+.case{display:grid;gap:var(--s5);padding-top:var(--s6);margin-top:var(--s6);border-top:1px solid var(--line)}
+.case-ph{display:grid;grid-template-columns:1fr 1fr;gap:var(--s2)}
+.case-ph figure{margin:0}
+.case-ph .bw{position:relative;display:block;overflow:hidden;border-radius:var(--r)}
+.case-ph img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--r)}
+.case-ph figcaption{margin-top:var(--s2);font-size:var(--t-sm);color:var(--muted)}
+.case-dl{margin:0;display:grid;gap:var(--s3)}
+.case-dl dt{font-size:var(--t-sm);color:var(--muted)}
+.case-dl dd{margin:0}
+@media (min-width:900px){.case{grid-template-columns:minmax(0,7fr) minmax(0,5fr);column-gap:var(--s7)}}
+
+/* видео (появятся, когда будут файлы) */
+.vid-grid{display:grid;gap:var(--s6)}
+.vids{display:grid;grid-template-columns:1fr 1fr;gap:var(--s3);max-width:560px}
+.vid{margin:0}
+.vbox{position:relative;aspect-ratio:9/16;border-radius:var(--r);overflow:hidden;background:var(--bg)}
+.vbox video{width:100%;height:100%;object-fit:cover}
+.vplay{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:flex-start;gap:var(--s2);padding:var(--s3);border:0;background:transparent;cursor:pointer;font-weight:600;font-size:15px}
+.vplay>span{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px 0 10px;border-radius:var(--r);background:var(--text);color:var(--ink)}
+.vplay .i{width:18px;height:18px}
+.vid figcaption{margin-top:var(--s2);font-size:var(--t-sm);color:var(--muted)}
+@media (min-width:900px){.vid-grid{grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:var(--s7);align-items:start}}
+
+/* ===== Отзывы ===== */
+.revs{display:grid;gap:var(--s6);margin-top:var(--s6)}
+.rcard{margin:0;padding-top:var(--s5);border-top:1px solid var(--line)}
+.rcard p{font-size:var(--t-base);line-height:1.6;max-width:39.9em}
+.rcard figcaption{margin-top:var(--s4);font-size:var(--t-sm);color:var(--muted)}
+.rcard b{display:block;color:var(--text);font-weight:600;font-size:15px}
+@media (min-width:900px){.revs{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--s5)}}
+
+/* ===== Услуги ===== */
+.svc-g{display:grid;gap:var(--s3);margin-top:var(--s7)}
+.svc-g h3{font-size:var(--t-sm);font-weight:600;letter-spacing:0;color:var(--gold-ink)}
+.svc{list-style:none;margin:0;padding:0}
+.svc a{display:grid;grid-template-columns:minmax(0,1fr) 24px;align-items:center;gap:var(--s1) var(--s4);padding:var(--s4) 0;border-top:1px solid var(--line-l);text-decoration:none;-webkit-tap-highlight-color:transparent;transition:background-color var(--fast) ease}
+.svc li:last-child a{border-bottom:1px solid var(--line-l)}
+.r-main b{display:block;font-size:18px;font-weight:600;line-height:1.3;hyphens:auto;-webkit-hyphens:auto}
+.r-main small{display:block;margin-top:2px;font-size:var(--t-sm);line-height:1.45;color:var(--ink-muted)}
+.r-price{grid-column:1;font-size:15px;line-height:1.4;color:var(--ink-muted)}
+.r-price .price{color:var(--ink);font-weight:600}
+.r-price em{display:block;font-style:normal;font-weight:400;font-size:var(--t-sm);color:var(--ink-muted)}
+.r-arr{grid-column:2;grid-row:1/span 2;width:22px;height:22px;color:var(--gold-ink);transition:transform var(--fast) var(--ease)}
+.svc a:active{background:var(--cream-2)}
+@media (hover:hover){.svc a:hover{background:var(--cream-2)}.svc a:hover .r-arr{transform:translateX(4px)}}
+.perks{margin-top:var(--s6);font-size:var(--t-base);max-width:39.9em}
+.warn{margin-top:var(--s3);font-size:var(--t-sm);color:var(--ink-muted)}
+@media (min-width:760px){
+  .svc a{grid-template-columns:minmax(0,1fr) minmax(0,15em) 24px;padding-inline:var(--s3);margin-inline:calc(var(--s3)*-1)}
+  .r-price{grid-column:2;grid-row:1;text-align:right}
+  .r-arr{grid-column:3;grid-row:1}
+}
+@media (min-width:900px){
+  .svc-g{grid-template-columns:minmax(0,4fr) minmax(0,8fr);column-gap:var(--s5)}
+  .svc-g h3{padding-top:var(--s4);font-size:15px}
+}
+
+/* ===== Квиз ===== */
+.quiz-grid{display:grid;gap:var(--s6)}
+@media (min-width:900px){.quiz-grid{grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--s5);align-items:start}.quiz-text{grid-column:1/6}.quiz{grid-column:7/13}}
+.quiz{margin:0;padding:var(--s5);border-radius:var(--r);background:var(--bg-2);border:1px solid var(--line)}
+.qprog{display:flex;align-items:center;gap:var(--s4);font-size:var(--t-sm);font-weight:500;color:var(--muted)}
+.qbar{flex:1;height:2px;background:var(--line);overflow:hidden}
+.qbar i{display:block;height:100%;width:33.4%;background:var(--gold);transition:width var(--mid) var(--ease)}
+.qs{border:0;margin:var(--s5) 0 0;padding:0;min-width:0}
+.qs legend{padding:0;font-size:20px;font-weight:600;margin-bottom:var(--s4)}
+.qs legend:focus{outline:none}
+.opts{display:grid;gap:var(--s2)}
+@media (min-width:560px){.opts{grid-template-columns:1fr 1fr}}
+.opt{position:relative;display:flex;align-items:center;min-height:54px;padding:12px 16px 12px 46px;border-radius:var(--r);border:1px solid var(--line);cursor:pointer;font-weight:500;font-size:15px;line-height:1.3;-webkit-tap-highlight-color:transparent;touch-action:manipulation;user-select:none;-webkit-user-select:none;transition:background-color var(--fast) ease,border-color var(--fast) ease}
+.opt input{position:absolute;opacity:0;width:1px;height:1px}
+.opt::before{content:"";position:absolute;left:16px;top:50%;width:18px;height:18px;margin-top:-9px;border-radius:50%;box-shadow:inset 0 0 0 1.75px var(--muted);transition:box-shadow var(--fast) ease}
+.opt:has(input:checked){border-color:var(--gold);background:#d8b35f14}
+.opt:has(input:checked)::before{box-shadow:inset 0 0 0 5px var(--gold)}
+.opt:has(input:focus-visible){outline:2px solid var(--gold);outline-offset:2px}
+@media (hover:hover){.opt:hover{background:#f4efe60a}}
+.qnav{display:flex;gap:var(--s3);margin-top:var(--s5)}
+.qnext{margin-left:auto;min-height:48px;padding:0 22px}
+.qnext:disabled{background:transparent;color:var(--muted);box-shadow:inset 0 0 0 1px var(--line);cursor:not-allowed}
+.qback{min-height:48px;padding:0 4px;border:0;background:transparent;color:var(--muted);font-weight:500;font-size:15px;cursor:pointer;text-decoration:underline;text-underline-offset:.3em;text-decoration-color:#b9b0a366}
+.qdone h3{font-size:20px;margin-top:var(--s5)}
+.qdone h3:focus{outline:none}
+.qsum{list-style:none;margin:var(--s4) 0 0;padding:0;display:grid;font-size:15px}
+.qsum li{display:grid;grid-template-columns:auto 1fr;gap:var(--s3);padding:10px 0;border-bottom:1px solid var(--line)}
+.qsum li>span{color:var(--muted)}
+.qdone .cta{margin-top:var(--s5)}
+
+/* ===== Вопросы ===== */
+.faq-grid{display:grid;gap:var(--s5)}
+@media (min-width:900px){.faq-grid{grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--s5)}.faq-grid h2{grid-column:1/5}.faq{grid-column:5/13}}
+.faq{border-top:1px solid var(--line-l)}
+.faq details{border-bottom:1px solid var(--line-l)}
+.faq summary{display:flex;align-items:center;justify-content:space-between;gap:var(--s4);min-height:64px;padding:var(--s3) 0;font-weight:600;font-size:18px;line-height:1.35;cursor:pointer;list-style:none;-webkit-tap-highlight-color:transparent}
+.faq summary::-webkit-details-marker{display:none}
+.faq .pm{width:22px;height:22px;color:var(--gold-ink);transition:transform var(--mid) var(--ease)}
+.faq details[open]:not(.closing) .pm{transform:rotate(45deg)}
+.faq .ans{overflow:hidden}
+.faq .ans>div{padding:0 0 var(--s5);color:var(--ink-muted);max-width:39.9em}
+
+/* ===== Филиалы ===== */
+.branches{display:grid;margin-top:var(--s7);border-top:1px solid var(--line)}
+.branch{padding:var(--s6) 0;border-bottom:1px solid var(--line);min-width:0}
+.binfo{margin:var(--s4) 0 0;display:grid;gap:var(--s3)}
+.binfo dt{font-size:var(--t-sm);color:var(--muted)}
+.binfo dd{margin:0;font-weight:500}
+.facade{margin:var(--s5) 0 0}
+.facade img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--r);background:var(--bg-2)}
+.facade figcaption{margin-top:var(--s2);font-size:var(--t-sm);color:var(--muted)}
+.links{display:flex;flex-wrap:wrap;gap:0 var(--s6);margin-top:var(--s4)}
+.contacts{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s5) var(--s7);margin-top:var(--s7)}
+.contacts a:not(.btn){display:grid;min-height:48px;align-content:center;text-decoration:none;font-weight:600}
+.contacts a:not(.btn)>span{font-weight:400;font-size:var(--t-sm);color:var(--muted)}
+.contacts a:not(.btn):hover{text-decoration:underline;text-underline-offset:.3em}
+@media (min-width:800px){
+  .branches{grid-template-columns:1fr 1fr;border-bottom:1px solid var(--line)}
+  .branch{border-bottom:0;padding-right:var(--s7)}
+  .branch+.branch{border-left:1px solid var(--line);padding-left:var(--s7);padding-right:0}
+}
+
+/* ===== Финал + подвал ===== */
+.final{--sp:clamp(56px,7vw,96px)}
+.final-grid{display:grid;gap:var(--s5)}
+.final .cta{margin-top:0}
+@media (min-width:900px){.final-grid{grid-template-columns:minmax(0,7fr) minmax(0,5fr);align-items:end;column-gap:var(--s7)}.final .cta{justify-content:flex-end}}
+.foot{padding:var(--s7) 0 var(--s6);font-size:var(--t-sm);color:var(--muted)}
+.foot .fwarn{margin:0 0 var(--s6);font-size:var(--t-base);font-weight:600;color:var(--text)}
+.fgrid{display:grid;gap:var(--s5)}
+@media (min-width:800px){.fgrid{grid-template-columns:1.4fr 1fr 1fr;gap:var(--s6)}}
+.fgrid b{display:block;color:var(--text);font-size:15px;font-weight:600;margin-bottom:var(--s1)}
+.fgrid div>span{display:block}
+.fgrid a{display:inline-flex;align-items:center;min-height:44px;color:var(--text);text-underline-offset:.3em}
+.f-author{margin-top:var(--s6);padding-top:var(--s4);border-top:1px solid var(--line)}
+.f-author a{color:var(--text);text-underline-offset:.3em}
+
+/* значок автора (на телефоне — только строка в подвале) */
+.kv{position:fixed;right:var(--s4);bottom:var(--s4);z-index:25;display:none;align-items:center;gap:2px;padding:0 0 0 14px;border-radius:var(--r);background:var(--cream);color:var(--ink);font-size:var(--t-xs);font-weight:500;border:1px solid var(--line)}
+.kv a{display:inline-flex;align-items:center;min-height:36px;text-decoration:none}
+.kv a:hover{text-decoration:underline;text-underline-offset:.25em}
+.kv button{display:grid;place-items:center;width:36px;height:36px;border:0;background:none;color:var(--ink-muted);cursor:pointer;border-radius:var(--r)}
+.kv button:hover{color:var(--ink)}
+.kv .i{width:16px;height:16px}
+@media (min-width:900px){.kv.on{display:flex}}
+html[data-author="off"] .kv,html[data-author="off"] .f-author{display:none}
+
+/* нижняя панель на телефоне: под неё оставлено место внизу страницы */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:1.5fr 1fr;gap:var(--s2);padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line);transform:translateY(110%);transition:transform var(--mid) var(--ease)}
+.bar.on{transform:none}
+.bar .btn{min-height:50px;padding:0 12px}
+@media (max-width:899px){:root{--bar:calc(70px + env(safe-area-inset-bottom))}}
+@media (min-width:900px){.bar{display:none}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+/* ===== ИНТРО логотипа (из nsdent-intro.html, 1 в 1): 1 раз за сессию, клик или клавиша — пропуск ===== */
+.intro{position:fixed;inset:0;z-index:100;display:grid;place-items:center;cursor:pointer;
+  --W:min(76vw,460px)}                       /* ширина надписи в интро; всё остальное считается от неё */
+.intro-bg{position:absolute;inset:0;background:#000}
+.intro-logo{position:relative;display:flex;flex-direction:column;align-items:center;width:var(--W)}
+/* пропорции как на аватарке клиники: зуб = 330/1016 ширины надписи, зазор = 50/1016 */
+.intro-logo .mark{width:calc(var(--W) * 330 / 1016);margin-left:calc(var(--W) * -22 / 1016);height:auto;display:block}
+.intro-logo .mark,.intro-logo .word{transform-origin:0 0;will-change:transform}
+.intro-logo .word{width:100%;height:auto;display:block;margin-top:calc(var(--W) * 50 / 1016)}
+
+/* 1. зуб: контур рисуется, потом заливается эмалью */
+.intro .tooth{stroke:#f4efe6;stroke-width:2.4;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;fill-opacity:0}
+.intro.play .tooth{animation:nsd-draw .62s var(--e) .05s forwards,nsd-fill .42s ease .42s forwards,nsd-unstroke .3s ease .86s forwards}
+@keyframes nsd-draw{to{stroke-dashoffset:0}}
+@keyframes nsd-fill{to{fill-opacity:1}}
+@keyframes nsd-unstroke{to{stroke-opacity:0}}
+
+/* 2. имплант поднимается под коронку и докручивается; витки снизу вверх */
+.intro .implant{transform-box:fill-box;transform-origin:50% 0;transform:translateY(34px) rotate(-10deg);opacity:0}
+.intro.play .implant{animation:nsd-screw .6s var(--e) .45s forwards}
+@keyframes nsd-screw{60%{opacity:1}to{transform:none;opacity:1}}
+.intro .thr{transform-box:fill-box;transform-origin:85% 50%;transform:scaleX(.2);opacity:0}
+.intro.play .thr{animation:nsd-thread .3s var(--e) var(--d) forwards}
+@keyframes nsd-thread{to{transform:none;opacity:1}}
+
+/* 3. NSDENT проявляется слева направо, потом по золоту проходит блик */
+.intro .nsd{transform:translateY(8px)}
+.intro.play .nsd{animation:nsd-rise .5s var(--e) .8s both}
+.intro .nsd-clip{transform-box:fill-box;transform-origin:0 50%;transform:scaleX(0)}
+.intro.play .nsd-clip{animation:nsd-wipe .52s var(--e) .78s forwards}
+.intro .sheen{transform-box:fill-box;transform:translateX(-120%)}
+.intro.play .sheen{animation:nsd-sheen .6s ease-in-out 1.12s forwards}
+@keyframes nsd-wipe{to{transform:none}}
+@keyframes nsd-rise{from{opacity:0}to{opacity:1;transform:none}}
+@keyframes nsd-sheen{to{transform:translateX(560%)}}
+
+/* 4. линии CLINIC расходятся от центра, затем сама надпись */
+.intro .ln{transform-box:fill-box;transform:scaleX(0)}
+.intro .ln-l{transform-origin:100% 50%}.intro .ln-r{transform-origin:0 50%}
+.intro.play .ln{animation:nsd-wipe .42s var(--e) 1.02s forwards}
+.intro .cl{opacity:0;transform:translateY(6px)}
+.intro.play .cl{animation:nsd-rise .38s var(--e) 1.1s forwards}
+</style>
+</head>
+<body>
+<!-- градиенты логотипа (nsd-*), одни на всю страницу -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="nsd-enamel" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#f4f2ee"/><stop offset="1" stop-color="#d9d6cf"/>
+    </linearGradient>
+    <linearGradient id="nsd-gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f6e4a6"/><stop offset=".45" stop-color="#ead08c"/><stop offset=".75" stop-color="#d2ad67"/><stop offset="1" stop-color="#bf954f"/>
+    </linearGradient>
+    <linearGradient id="nsd-line-l" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#d9b874" stop-opacity="0"/><stop offset=".55" stop-color="#e2c47f"/><stop offset="1" stop-color="#ead08c"/>
+    </linearGradient>
+    <linearGradient id="nsd-line-r" x1="1" y1="0" x2="0" y2="0">
+      <stop offset="0" stop-color="#d9b874" stop-opacity="0"/><stop offset=".55" stop-color="#e2c47f"/><stop offset="1" stop-color="#ead08c"/>
+    </linearGradient>
+    <linearGradient id="nsd-thread" x1="0" y1="0" x2="1" y2=".35">
+      <stop offset="0" stop-color="#8f6a2d"/><stop offset=".4" stop-color="#e8cd8a"/><stop offset=".6" stop-color="#fbeab8"/><stop offset=".85" stop-color="#d6b06a"/><stop offset="1" stop-color="#a98039"/>
+    </linearGradient>
+    <linearGradient id="nsd-sheen" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".6"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+</svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-arr" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-lr" viewBox="0 0 24 24"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+</svg>
+<a class="skip" href="#main" data-kk="Мазмұнға өту">К содержанию</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo brand" href="#">
+      <svg class="mark" viewBox="440 210 330 330" aria-hidden="true" focusable="false">
+        <g class="implant"><path class="thr" style="--d:.72s" fill="url(#nsd-thread)" d="M688.0 396.6C688.9 388.6 713.3 384.5 730.8 384.0C735.4 383.5 735.8 397.8 727.6 404.7C716.5 409.3 689.8 407.5 688.0 396.6Z"/><path class="thr" style="--d:.66s" fill="url(#nsd-thread)" d="M637.0 422.2C638.9 413.8 688.7 409.5 724.4 409.0C733.8 408.5 734.8 423.4 717.8 430.6C695.3 435.4 640.8 433.5 637.0 422.2Z"/><path class="thr" style="--d:.60s" fill="url(#nsd-thread)" d="M639.0 448.8C640.7 440.0 685.2 435.5 717.1 435.0C725.5 434.5 726.4 450.0 711.2 457.5C691.1 462.5 642.4 460.5 639.0 448.8Z"/><path class="thr" style="--d:.54s" fill="url(#nsd-thread)" d="M650.0 478.6C651.3 470.6 685.2 466.5 709.5 466.0C715.9 465.5 716.6 479.8 705.0 486.7C689.7 491.3 652.6 489.5 650.0 478.6Z"/><path class="thr" style="--d:.48s" fill="url(#nsd-thread)" d="M657.0 508.2C658.0 499.8 683.4 495.5 701.6 495.0C706.4 494.5 706.9 509.4 698.3 516.6C686.8 521.4 658.9 519.5 657.0 508.2Z"/></g>
+        <path class="tooth" fill="url(#nsd-enamel)" d="M522 228C556 228 590 262 612 262C634 262 664 230 702 230C736 230 754 258 752 296C750 334 738 356 718 372C698 388 672 395 645 401C610 409 580 424 566 446C552 468 548 492 545 507C542 521 532 524 524 514C500 484 478 430 466 378C459 345 455 310 460 280C466 246 490 228 522 228Z"/>
+      </svg>
+      <svg class="word" viewBox="108 590 1016 320" aria-hidden="true" focusable="false">
+        <g class="nsd" fill="url(#nsd-gold)"><path d="M131.3 768V600H163.7L253.5 717.4H238V600H276.7V768H244.3L154.5 650.6H170V768Z"/><path d="M366.5 771Q347.6 771 330.2 765.8Q312.8 760.5 302 752.1L315.2 720.4Q325.4 727.9 339.2 732.7Q352.9 737.5 366.8 737.5Q376.9 737.5 383.1 735.4Q389.2 733.4 392.1 729.7Q395 726 395 721.3Q395 715 390.1 711.2Q385.2 707.5 377.2 705.1Q369.2 702.7 359.6 700.5Q350.1 698.3 340.4 695Q330.8 691.7 322.8 686.3Q314.8 681 309.9 672.2Q305 663.4 305 650Q305 635.4 312.4 623.4Q319.8 611.4 334.7 604.2Q349.7 597 372.3 597Q387.1 597 401.7 600.7Q416.2 604.4 427.4 611.7L415.2 643.4Q404.3 636.8 393.3 633.7Q382.3 630.5 371.9 630.5Q361.9 630.5 355.7 632.9Q349.5 635.2 346.8 639.2Q344 643.1 344 647.9Q344 654.1 348.9 657.8Q353.8 661.5 361.8 663.8Q369.8 666 379.4 668.2Q389 670.4 398.6 673.7Q408.2 676.9 416.2 682.2Q424.2 687.5 429.1 696.2Q434 704.9 434 718.1Q434 732.4 426.5 744.5Q419.1 756.5 404.2 763.7Q389.2 771 366.5 771Z"/><path d="M456.7 768V600H528.8Q554.5 600 574 610.4Q593.4 620.8 604.4 639.5Q615.3 658.3 615.3 684Q615.3 709.6 604.4 728.4Q593.4 747.2 574 757.6Q554.5 768 528.8 768ZM496.1 733.8H527Q541.7 733.8 552.6 727.7Q563.5 721.7 569.5 710.5Q575.6 699.3 575.6 684Q575.6 668.5 569.5 657.4Q563.5 646.3 552.6 640.3Q541.7 634.2 527 634.2H496.1Z"/><path d="M638.6 768V600H758.4V633.5H677.6V734.5H761.4V768ZM674.8 698.9V666.6H749V698.9Z"/><path d="M791.3 768V600H823.7L913.5 717.4H898V600H936.7V768H904.3L814.5 650.6H830V768Z"/><path d="M1012.3 768V634.1H963.2V600H1100.8V634.1H1051.7V768Z"/></g>
+        <rect class="ln ln-l" x="128" y="866" width="200" height="7" rx="3.5" fill="url(#nsd-line-l)"/>
+        <rect class="ln ln-r" x="872" y="866" width="232" height="7" rx="3.5" fill="url(#nsd-line-r)"/>
+        <g class="cl" fill="#f4efe6"><path d="M395.8 896.7Q389.8 896.7 384.7 894.8Q379.7 892.8 375.9 889.2Q372.2 885.6 370.1 880.7Q368 875.8 368 870Q368 864.2 370.1 859.3Q372.2 854.4 375.9 850.8Q379.7 847.2 384.8 845.2Q389.9 843.3 395.9 843.3Q402.2 843.3 407.5 845.5Q412.8 847.6 416.4 851.9L410.2 857.9Q407.4 854.8 403.9 853.2Q400.4 851.7 396.3 851.7Q392.3 851.7 388.9 853Q385.5 854.4 383 856.8Q380.5 859.3 379.1 862.6Q377.7 866 377.7 870Q377.7 874 379.1 877.4Q380.5 880.7 383 883.2Q385.5 885.6 388.9 887Q392.3 888.3 396.3 888.3Q400.4 888.3 403.9 886.8Q407.4 885.2 410.2 882.1L416.4 888Q412.8 892.3 407.5 894.5Q402.2 896.7 395.8 896.7Z"/><path d="M469.4 896V844H479V887.8H506.2V896Z"/><path d="M559.2 896V844H568.8V896Z"/><path d="M621.8 896V844H629.8L662.4 884.1H658.4V844H668V896H660L627.4 855.9H631.4V896Z"/><path d="M721 896V844H730.6V896Z"/><path d="M811.4 896.7Q805.4 896.7 800.3 894.8Q795.2 892.8 791.5 889.2Q787.8 885.6 785.7 880.7Q783.6 875.8 783.6 870Q783.6 864.2 785.7 859.3Q787.8 854.4 791.5 850.8Q795.3 847.2 800.4 845.2Q805.5 843.3 811.5 843.3Q817.8 843.3 823.1 845.5Q828.4 847.6 832 851.9L825.8 857.9Q823 854.8 819.5 853.2Q816 851.7 811.9 851.7Q807.9 851.7 804.5 853Q801.1 854.4 798.6 856.8Q796.1 859.3 794.7 862.6Q793.3 866 793.3 870Q793.3 874 794.7 877.4Q796.1 880.7 798.6 883.2Q801.1 885.6 804.5 887Q807.9 888.3 811.9 888.3Q816 888.3 819.5 886.8Q823 885.2 825.8 882.1L832 888Q828.4 892.3 823.1 894.5Q817.8 896.7 811.4 896.7Z"/></g>
+      </svg>
+      <span class="sr">NS Dent Clinic, на главную</span>
+    </a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="#allon4">All-on-4</a><a href="#doctors" data-kk="Дәрігерлер">Врачи</a><a href="#works" data-kk="Жұмыстар">Работы</a><a href="#reviews" data-pending data-kk="Пікірлер">Отзывы</a><a href="#services" data-kk="Қызметтер">Услуги</a><a href="#faq" data-kk="Сұрақтар">Вопросы</a><a href="#branches" data-kk="Филиалдар">Филиалы</a>
+    </nav>
+    <button class="lang" id="lang" type="button" lang="kk" aria-label="ҚАЗ, қазақ тіліне ауысу">ҚАЗ</button>
+    <a class="btn btn-line hd" data-wa="Здравствуйте! Хочу записаться на консультацию." data-place="header" data-kk="Жазылу">Записаться</a>
+    <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Меню"><i></i><i></i><i></i></button>
+  </div>
+</header>
+<nav class="menu" id="menu" aria-label="Меню">
+  <a class="m" href="#allon4">All-on-4</a>
+  <a class="m" href="#doctors" data-kk="Дәрігерлер">Врачи</a>
+  <a class="m" href="#works" data-kk="Жұмыстар: дейін және кейін">Работы до и после</a>
+  <a class="m" href="#reviews" data-pending data-kk="Пікірлер">Отзывы</a>
+  <a class="m" href="#services" data-kk="Қызметтер">Услуги</a>
+  <a class="m" href="#quiz" data-kk="3 қадамда жазылу">Запись за 3 шага</a>
+  <a class="m" href="#faq" data-kk="Сұрақтар">Вопросы</a>
+  <a class="m" href="#branches" data-kk="Филиалдар">Филиалы</a>
+  <div class="cta">
+    <a class="btn btn-gold" data-wa="Здравствуйте! Хочу записаться на консультацию." data-place="menu" data-kk="WhatsApp арқылы жазылу">Записаться в WhatsApp</a>
+    <a class="call" href="tel:+77470939232"><span data-kk="немесе қоңырау шалыңыз">или позвоните</span> <b class="nw">+7 747 093 92 32</b></a>
+  </div>
+</nav>
+
+<main id="main">
+  <section class="hero" aria-labelledby="h1">
+    <div class="hero-text">
+      <h1 id="h1" data-kk="Ақтөбеде кез келген күрделіліктегі имплантация">Имплантация любой сложности в&nbsp;Актобе</h1>
+      <p class="lead" data-kk-todo>Зубы за один день по методу All-on-4 и цифровое протезирование в собственной лаборатории. <span class="solo">Консультация бесплатная.</span></p>
+      <div class="cta">
+        <a class="btn btn-gold" data-wa="Здравствуйте! Хочу записаться на бесплатную консультацию." data-place="hero" data-kk="WhatsApp арқылы жазылу">Записаться в WhatsApp</a>
+        <a class="call" href="tel:+77470939232"><span data-kk="немесе қоңырау шалыңыз">или позвоните</span> <b class="nw">+7 747 093 92 32</b></a>
+      </div>
+      <p class="proof"><a href="https://2gis.kz/aktobe/firm/70000001051174678/tab/reviews" target="_blank" rel="noopener"><span data-kk="2ГИС-те 5,0,">5,0 в 2ГИС,</span> <span data-fact="count">753</span> <span data-fact="word" data-kk="пікір">отзыва</span></a>. <span class="solo-m" data-kk="2GIS Awards 2026 марапаты.">Награда 2GIS Awards 2026.</span></p>
+    </div>
+    <figure class="hero-media">
+      <img src="img/award-hero.webp" srcset="img/award-hero-620.webp 620w, img/award-hero.webp 941w" sizes="(min-width:1024px) 941px, 100vw" width="941" height="910" fetchpriority="high" alt="Муржанов Н. М., владелец NS Dent Clinic, держит награду 2GIS Awards 2026 на церемонии">
+      <figcaption data-kk="NS Dent 2GIS Awards 2026 марапаттауында">NS Dent на 2GIS Awards 2026</figcaption>
+    </figure>
+  </section>
+
+  <section class="sec light" id="allon4" aria-labelledby="h-allon4">
+    <div class="wrap allon4-grid">
+      <div class="allon4-text">
+        <h2 id="h-allon4" data-kk="&lt;span class=&quot;ul&quot;&gt;Бір күнде&lt;/span&gt; жаңа тістер">Новые зубы <span class="ul">за один день</span></h2>
+        <p class="sub" data-kk-todo>All-on-4: несъёмный протез на четырёх имплантах ставят в день операции. Без съёмных протезов и без месяцев ожидания.</p>
+        <ul class="list">
+          <li data-kk="Имплантологтың тегін кеңесі және емдеу жоспары">Бесплатная консультация имплантолога и план лечения</li>
+          <li data-kk="Имплантацияға кепілдік">Гарантия на имплантацию</li>
+          <li data-kk="Премиум импланттар">Премиальные импланты</li>
+          <li data-kk="Сүйек тіні аз болса, All-on-6 және Zygoma">All-on-6 и Zygoma, если костной ткани мало</li>
+        </ul>
+        <div class="pplate" data-pending data-price="allon4">
+          <span data-kk="All-on-4 бағасы">Стоимость All-on-4</span>
+          <b><span data-kk="">от </span><span data-p>[ЦЕНА]</span> ₸<span data-kk="-ден бастап"></span></b>
+          <small><span data-kk="немесе &lt;span class=&quot;nw&quot;&gt;Kaspi 0-0-24&lt;/span&gt; арқылы айына">или от</span> <span data-m>[X]</span> ₸<span data-kk="-ден">/мес в <span class="nw">Kaspi 0-0-24</span></span></small>
+          <span class="note" data-kk="Нақты баға кеңес пен 3D-суреттен кейін белгілі болады">Точная стоимость — после консультации и 3D-снимка</span>
+        </div>
+        <div class="cta"><a class="btn btn-gold" data-wa="Здравствуйте! Хочу консультацию по All-on-4 (зубы за 1 день)." data-place="allon4" data-kk="Маған сай ма, білу">Узнать, подходит ли мне</a></div>
+      </div>
+      <figure class="allon4-media">
+        <img src="img/case4.webp" width="800" height="1000" alt="Пациент NS Dent до и после протезирования All-on-4 на балке из диоксида циркония: улыбка и снимки" loading="lazy">
+        <figcaption class="cap" data-kk-todo>Работа клиники: All-on-4 на балке из диоксида циркония</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="sec owner" aria-labelledby="h-owner">
+    <div class="wrap owner-grid">
+      <div class="owner-main">
+        <h2 id="h-owner" data-kk="Клиниканы хирург-имплантолог басқарады">Клинику возглавляет хирург-имплантолог</h2>
+        <p class="big" data-kk-todo><b>Муржанов Н.&nbsp;М.</b> оперирует больше 25 лет, на его счету более 5000 операций. Ещё он наставник: обучает других врачей.</p>
+      </div>
+      <figure class="quote">
+        <blockquote style="margin:0"><p>«2GIS Awards 2026 — для нас это признание качества, профессионализма команды и доверия наших пациентов»</p></blockquote>
+        <figcaption data-kk-todo>NS Dent Clinic о премии</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="sec docs-sec" id="doctors" aria-labelledby="h-docs">
+    <div class="wrap head-row">
+      <h2 id="h-docs" data-kk="Дәрігерлер">Врачи</h2>
+      <p class="sub" data-kk-todo>Сначала консультация, потом врач составляет план лечения.</p>
+    </div>
+    <div class="strip-box">
+    <div class="strip" tabindex="0" role="group" aria-label="Врачи клиники">
+      <figure class="doc"><img src="img/doc-murzhanov.webp" width="480" height="640" alt="Муржанов Н. М., владелец NS Dent Clinic, хирург-имплантолог" loading="lazy"><figcaption><b>Муржанов Н.&nbsp;М.</b><span class="role" data-kk="Клиника иесі">Владелец клиники</span><span data-kk="Хирург-имплантолог, өтілі 25+ жыл">Хирург-имплантолог, стаж 25+ лет</span></figcaption></figure>
+      <figure class="doc"><img src="img/doc-taras.webp" width="480" height="640" alt="Савейко Тарас, стоматолог-ортопед" loading="lazy"><figcaption><b>Савейко Тарас</b><span data-kk="Стоматолог-ортопед, өтілі 20 жыл">Стоматолог-ортопед, стаж 20 лет</span></figcaption></figure>
+      <figure class="doc"><img src="img/doc-ruslan.webp" width="480" height="640" alt="Уразалин Руслан, стоматолог-ортопед" loading="lazy"><figcaption><b>Уразалин Руслан</b><span data-kk="Стоматолог-ортопед, өтілі 7 жыл">Стоматолог-ортопед, стаж 7 лет</span></figcaption></figure>
+      <figure class="doc"><img src="img/doc-meirlan.webp" width="480" height="640" alt="Маратов Мейірлан, стоматолог-ортопед-хирург" loading="lazy"><figcaption><b>Маратов Мейірлан</b><span data-kk="Стоматолог-ортопед-хирург, өтілі 7 жыл">Стоматолог-ортопед-хирург, стаж 7 лет</span></figcaption></figure>
+      <figure class="doc"><img src="img/doc-zhasulan.webp" width="480" height="640" alt="Аманжолов Жасұлан, стоматолог-хирург-ортопед" loading="lazy"><figcaption><b>Аманжолов Жасұлан</b><span data-kk="Стоматолог-хирург-ортопед, өтілі 6 жыл">Стоматолог-хирург-ортопед, стаж 6 лет</span></figcaption></figure>
+      <figure class="doc"><img src="img/doc-zarina.webp" width="480" height="640" alt="Сариева Зарина, стоматолог-терапевт" loading="lazy"><figcaption><b>Сариева Зарина</b><span data-kk="Стоматолог-терапевт, өтілі 5 жыл">Стоматолог-терапевт, стаж 5 лет</span></figcaption></figure>
+      <figure class="doc"><img src="img/doc-aidos.webp" width="480" height="640" alt="Әділбекұлы Айдос, стоматолог-ортодонт" loading="lazy"><figcaption><b>Әділбекұлы Айдос</b><span data-kk="Стоматолог-ортодонт, өтілі 3 жыл">Стоматолог-ортодонт, стаж 3 года</span></figcaption></figure>
+      <p class="more"><b data-kk="Командада тағы">Ещё в команде</b>Кожаниязов Диас, <span data-kk="Арайлым дәрігер және Нұрлыбек дәрігер">доктор Арайлым и доктор Нурлыбек</span></p>
+    </div>
+    <button type="button" class="strip-nav prev is-off" aria-label="Предыдущий врач" data-al-ru="Предыдущий врач" data-al-kk="Алдыңғы дәрігер"><svg class="i" aria-hidden="true"><use href="#i-arr"/></svg></button>
+    <button type="button" class="strip-nav next" aria-label="Следующий врач" data-al-ru="Следующий врач" data-al-kk="Келесі дәрігер"><svg class="i" aria-hidden="true"><use href="#i-arr"/></svg></button>
+    </div>
+  </section>
+
+  <section class="sec light" id="lab" aria-labelledby="h-lab">
+    <div class="wrap lab-grid">
+      <figure class="lab-media">
+        <img src="img/lab-smile.webp" width="836" height="639" alt="Улыбка пациента после цифрового протезирования в NS Dent" loading="lazy">
+        <figcaption class="cap" data-kk-todo>Работа клиники: цифровое протезирование</figcaption>
+      </figure>
+      <div class="lab-text">
+        <h2 id="h-lab" data-kk="Өз цифрлық зертханамыз">Своя цифровая лаборатория</h2>
+        <p class="sub" data-kk-todo>Коронки и виниры изготавливают в клинике: посадка точнее, сроки короче, качество под контролем на каждом этапе.</p>
+        <ol class="steps">
+          <li><b data-kk="Кеңес және 3D-диагностика">Консультация и 3D-диагностика</b><span data-kk-todo>Смотрим снимок и составляем план</span></li>
+          <li><b data-kk="Цифрлық сканерлеу">Цифровое сканирование</b><span data-kk-todo>Без неприятных слепков</span></li>
+          <li><b data-kk="Күлкіні модельдеу">Моделирование улыбки</b><span data-kk-todo>В нашей лаборатории</span></li>
+          <li><b data-kk="Өлшеп көру">Примерка</b><span data-kk-todo>Вы видите будущую улыбку до установки</span></li>
+          <li><b data-kk="Винир немесе коронка орнату">Установка виниров или коронок</b><span data-kk="Дайын">Готово</span></li>
+        </ol>
+        <p class="tech" data-kk-todo>Оборудование и материалы: CAD/CAM, 3D-печать, пресс-печь, E-max, цирконий.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="works" aria-labelledby="h-works">
+    <div class="wrap">
+      <div class="head-row">
+        <h2 id="h-works" data-kk="Жұмыстар: дейін және кейін">Работы до и после</h2>
+        <p class="sub" data-kk-todo>Реальные пациенты клиники. Двигайте ползунок, чтобы сравнить.</p>
+      </div>
+      <p class="clin" data-kk="Клиникалық фотосуреттер">Клинические фото</p>
+      <div class="works-grid">
+      <div class="ba" id="ba">
+        <img class="ba-after" id="ba-after" src="img/ba2-after.webp" width="674" height="395" alt="После: All-on-6 с коронками из диоксида циркония, несъёмные зубы на имплантах" loading="lazy">
+        <div class="ba-bw"><img class="ba-before" id="ba-before" src="img/ba2-before.webp" width="674" height="395" alt="До лечения: тот же пациент перед протезированием All-on-6 с коронками из диоксида циркония" loading="lazy"></div>
+        <button type="button" class="ba-show" data-kk="Дейінгі суретті көрсету">Показать до</button>
+        <span class="ba-l ba-l1" aria-hidden="true" data-kk="Дейін">До</span><span class="ba-l ba-l2" aria-hidden="true" data-kk="Кейін">После</span>
+        <div class="ba-line" aria-hidden="true"></div>
+        <div class="ba-handle" id="ba-handle" role="slider" tabindex="0" aria-label="Ползунок сравнения: до и после лечения" aria-valuemin="0" aria-valuemax="100" aria-valuenow="20" aria-valuetext="Видно до лечения: 20%"><svg class="i" aria-hidden="true"><use href="#i-lr"/></svg></div>
+      </div>
+      <div class="works-side">
+      <div class="ba-tabs" id="ba-tabs" role="group" aria-label="Выбрать работу">
+        <button type="button" aria-pressed="true" data-i="0" data-kk="All-on-6, цирконий">All-on-6, цирконий</button>
+        <button type="button" aria-pressed="false" data-i="1" data-kk="All-on-4, жоғарғы жақ">All-on-4, верхняя челюсть</button>
+        <button type="button" aria-pressed="false" data-i="2">All-on-4</button>
+        <button type="button" aria-pressed="false" data-i="3">All-on-6</button>
+      </div>
+      <p class="ba-cap" id="ba-cap" aria-live="polite"><b>All-on-6 с коронками из диоксида циркония</b></p>
+      </div>
+      </div>
+
+      <!-- Случаи из практики: карточки собираются из CONFIG.cases по шаблону ниже. Пример данных — в TODO.md -->
+      <div class="cases" id="cases" data-pending>
+        <h3 data-kk="Тәжірибеден мысалдар">Случаи из практики</h3>
+      </div>
+      <template id="case-tpl">
+        <article class="case">
+          <div class="case-ph">
+            <figure><span class="bw"><img data-f="before" alt="" loading="lazy"><button type="button" class="ba-show" data-kk="Дейінгі суретті көрсету">Показать до</button></span><figcaption data-kk="Дейін">До</figcaption></figure>
+            <figure><img data-f="after" alt="" loading="lazy"><figcaption data-kk="Кейін">После</figcaption></figure>
+          </div>
+          <dl class="case-dl">
+            <div><dt>Пациент</dt><dd data-f="age">[ВОЗРАСТ]</dd></div>
+            <div><dt>Задача</dt><dd data-f="task">[ЗАДАЧА]</dd></div>
+            <div><dt>Что сделали</dt><dd data-f="done">[ЧТО СДЕЛАЛИ]</dd></div>
+            <div><dt>Срок лечения</dt><dd data-f="term">[СРОК]</dd></div>
+          </dl>
+        </article>
+      </template>
+    </div>
+  </section>
+
+  <!-- Видео из Instagram клиники: свой плеер, файлы — в CONFIG.videos. Пока нет файлов, блок скрыт и ничего не грузит -->
+  <section class="sec dark2" id="video" data-pending aria-labelledby="h-video">
+    <div class="wrap vid-grid">
+      <div>
+        <h2 id="h-video" data-kk="Клиникадан бейнелер">Видео из клиники</h2>
+        <p class="sub" data-kk-todo>Короткие ролики врачей. Видео запускается и включает звук только по нажатию.</p>
+      </div>
+      <div class="vids">
+        <figure class="vid"><div class="vbox"><video preload="none" playsinline></video><button class="vplay" type="button" aria-label="Смотреть видео"><span><svg class="i" aria-hidden="true"><use href="#i-play"/></svg><span data-kk="Көру">Смотреть</span></span></button></div><figcaption data-vt>[НАЗВАНИЕ ВИДЕО]</figcaption></figure>
+        <figure class="vid"><div class="vbox"><video preload="none" playsinline></video><button class="vplay" type="button" aria-label="Смотреть видео"><span><svg class="i" aria-hidden="true"><use href="#i-play"/></svg><span data-kk="Көру">Смотреть</span></span></button></div><figcaption data-vt>[НАЗВАНИЕ ВИДЕО]</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- Отзывы: блок скрыт целиком, пока в CONFIG.reviews нет настоящих отзывов с согласия пациентов -->
+  <section class="sec dark2" id="reviews" data-pending aria-labelledby="h-rev">
+    <div class="wrap">
+      <div class="head-row">
+        <h2 id="h-rev" data-kk="Пациенттер пікірі">Отзывы пациентов</h2>
+        <p class="sub"><a class="tl" href="https://2gis.kz/aktobe/firm/70000001051174678/tab/reviews" target="_blank" rel="noopener"><span><span data-kk="2ГИС-те 5,0,">5,0 в 2ГИС,</span> <span data-fact="count">753</span> <span data-fact="word" data-kk="пікір">отзыва</span></span><svg class="i" aria-hidden="true"><use href="#i-arr"/></svg></a></p>
+      </div>
+      <div class="revs" id="revs">
+        <figure class="rcard"><p>[ОТЗЫВ]</p><figcaption><b>[ИМЯ]</b>[УСЛУГА]</figcaption></figure>
+        <figure class="rcard"><p>[ОТЗЫВ]</p><figcaption><b>[ИМЯ]</b>[УСЛУГА]</figcaption></figure>
+        <figure class="rcard"><p>[ОТЗЫВ]</p><figcaption><b>[ИМЯ]</b>[УСЛУГА]</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec light" id="services" aria-labelledby="h-svc">
+    <div class="wrap">
+      <div class="head-row">
+        <h2 id="h-svc" data-kk="Қызметтер">Услуги</h2>
+        <p class="sub" data-kk-todo>Нажмите на услугу — откроется WhatsApp с готовым сообщением.</p>
+      </div>
+
+      <div class="svc-g">
+        <h3 data-kk="Имплантация және протездеу">Имплантация и протезирование</h3>
+        <ul class="svc">
+          <li><a data-wa="Здравствуйте! Интересует имплантация." data-place="svc-implant"><span class="r-main"><b>Имплантация</b><small data-kk-todo>Любой сложности, премиальные импланты</small></span><span class="r-price"><span class="price" data-pending data-price="implant"><span data-kk="">от </span><span data-p>[ЦЕНА]</span> ₸<span data-kk="-ден бастап"></span><em><span data-kk="немесе Kaspi 0-0-24 арқылы айына">или от</span> <span data-m>[X]</span> ₸<span data-kk="-ден">/мес в Kaspi 0-0-24</span></em></span><span class="tbd" data-kk="Бағасы — тексеруден кейін">Стоимость — после осмотра</span></span><svg class="i r-arr" aria-hidden="true"><use href="#i-arr"/></svg></a></li>
+          <li><a data-wa="Здравствуйте! Интересует All-on-4 (зубы за 1 день)." data-place="svc-allon4"><span class="r-main"><b>All-on-4, All-on-6, Zygoma</b><small data-kk-todo>Несъёмные зубы в день операции</small></span><span class="r-price"><span class="price" data-pending data-price="allon4"><span data-kk="">от </span><span data-p>[ЦЕНА]</span> ₸<span data-kk="-ден бастап"></span><em><span data-kk="немесе Kaspi 0-0-24 арқылы айына">или от</span> <span data-m>[X]</span> ₸<span data-kk="-ден">/мес в Kaspi 0-0-24</span></em></span><span class="tbd" data-kk="Бағасы — тексеруден кейін">Стоимость — после осмотра</span></span><svg class="i r-arr" aria-hidden="true"><use href="#i-arr"/></svg></a></li>
+          <li><a data-wa="Здравствуйте! Интересуют коронки / виниры." data-place="svc-crowns"><span class="r-main"><b data-kk="Коронкалар мен винирлер">Коронки и виниры</b><small data-kk-todo>E-max и цирконий из своей лаборатории</small></span><span class="r-price"><span class="price" data-pending data-price="crowns"><span data-kk="">от </span><span data-p>[ЦЕНА]</span> ₸<span data-kk="-ден бастап"></span><em><span data-kk="немесе Kaspi 0-0-24 арқылы айына">или от</span> <span data-m>[X]</span> ₸<span data-kk="-ден">/мес в Kaspi 0-0-24</span></em></span><span class="tbd" data-kk="Бағасы — тексеруден кейін">Стоимость — после осмотра</span></span><svg class="i r-arr" aria-hidden="true"><use href="#i-arr"/></svg></a></li>
+          <li><a data-wa="Здравствуйте! Интересует цифровое протезирование." data-place="svc-digital"><span class="r-main"><b data-kk="Цифрлық протездеу">Цифровое протезирование</b><small data-kk-todo>Сканирование без слепков, примерка улыбки</small></span><span class="r-price"><span class="price" data-pending data-price="digital"><span data-kk="">от </span><span data-p>[ЦЕНА]</span> ₸<span data-kk="-ден бастап"></span><em><span data-kk="немесе Kaspi 0-0-24 арқылы айына">или от</span> <span data-m>[X]</span> ₸<span data-kk="-ден">/мес в Kaspi 0-0-24</span></em></span><span class="tbd" data-kk="Бағасы — тексеруден кейін">Стоимость — после осмотра</span></span><svg class="i r-arr" aria-hidden="true"><use href="#i-arr"/></svg></a></li>
+        </ul>
+      </div>
+
+      <div class="svc-g">
+        <h3 data-kk="Емдеу және гигиена">Лечение и гигиена</h3>
+        <ul class="svc">
+          <li><a data-wa="Здравствуйте! Хочу вылечить зуб." data-place="svc-treat"><span class="r-main"><b data-kk="Тіс емдеу">Лечение зубов</b><small data-kk-todo>Кариес, пульпит, реставрации</small></span><span class="r-price"><span class="price" data-pending data-price="treat"><span data-kk="">от </span><span data-p>[ЦЕНА]</span> ₸<span data-kk="-ден бастап"></span><em><span data-kk="немесе Kaspi 0-0-24 арқылы айына">или от</span> <span data-m>[X]</span> ₸<span data-kk="-ден">/мес в Kaspi 0-0-24</span></em></span><span class="tbd" data-kk="Бағасы — тексеруден кейін">Стоимость — после осмотра</span></span><svg class="i r-arr" aria-hidden="true"><use href="#i-arr"/></svg></a></li>
+          <li><a data-wa="Здравствуйте! Хочу записаться на профессиональную чистку." data-place="svc-clean"><span class="r-main"><b data-kk="Кәсіби тазалау">Профессиональная чистка</b><small data-kk-todo>Гигиена и профилактика</small></span><span class="r-price"><span class="price" data-pending data-price="clean"><span data-kk="">от </span><span data-p>[ЦЕНА]</span> ₸<span data-kk="-ден бастап"></span><em><span data-kk="немесе Kaspi 0-0-24 арқылы айына">или от</span> <span data-m>[X]</span> ₸<span data-kk="-ден">/мес в Kaspi 0-0-24</span></em></span><span class="tbd" data-kk="Бағасы — тексеруден кейін">Стоимость — после осмотра</span></span><svg class="i r-arr" aria-hidden="true"><use href="#i-arr"/></svg></a></li>
+          <li><a data-wa="Здравствуйте! Интересует отбеливание." data-place="svc-white"><span class="r-main"><b data-kk="Ағарту">Отбеливание</b><small data-kk-todo>Профессиональное отбеливание</small></span><span class="r-price"><span class="price" data-pending data-price="white"><span data-kk="">от </span><span data-p>[ЦЕНА]</span> ₸<span data-kk="-ден бастап"></span><em><span data-kk="немесе Kaspi 0-0-24 арқылы айына">или от</span> <span data-m>[X]</span> ₸<span data-kk="-ден">/мес в Kaspi 0-0-24</span></em></span><span class="tbd" data-kk="Бағасы — тексеруден кейін">Стоимость — после осмотра</span></span><svg class="i r-arr" aria-hidden="true"><use href="#i-arr"/></svg></a></li>
+        </ul>
+      </div>
+
+      <div class="svc-g">
+        <h3 data-kk="Ортодонтия">Ортодонтия</h3>
+        <ul class="svc">
+          <li><a data-wa="Здравствуйте! Интересуют брекеты / элайнеры." data-place="svc-braces"><span class="r-main"><b data-kk="Брекеттер мен элайнерлер">Брекеты и элайнеры</b><small data-kk-todo>Брекеты на две челюсти по цене одной</small></span><span class="r-price"><span class="price" data-pending data-price="braces"><span data-kk="">от </span><span data-p>[ЦЕНА]</span> ₸<span data-kk="-ден бастап"></span><em><span data-kk="немесе Kaspi 0-0-24 арқылы айына">или от</span> <span data-m>[X]</span> ₸<span data-kk="-ден">/мес в Kaspi 0-0-24</span></em></span><span class="tbd" data-kk="Бағасы — тексеруден кейін">Стоимость — после осмотра</span></span><svg class="i r-arr" aria-hidden="true"><use href="#i-arr"/></svg></a></li>
+        </ul>
+      </div>
+
+      <p class="perks" data-kk-todo>Первая консультация бесплатная. Есть Kaspi рассрочка 0-0-24. Гарантия на лечение и имплантацию.</p>
+      <p class="warn" data-kk="Қарсы көрсетілімдері бар. Маман кеңесі қажет.">Имеются противопоказания. Необходима консультация специалиста.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="quiz" aria-labelledby="h-quiz">
+    <div class="wrap quiz-grid">
+      <div class="quiz-text">
+        <h2 id="h-quiz" data-kk="3 қадамда жазылыңыз">Запишитесь за 3 шага</h2>
+        <p class="sub" data-kk-todo>Ответьте на три вопроса, и откроется WhatsApp с готовым сообщением. Администратор подскажет врача и свободное время.</p>
+      </div>
+      <form class="quiz" id="qform" novalidate>
+        <div class="qprog"><span id="qstep" aria-live="polite">Шаг 1 из 3</span><div class="qbar" aria-hidden="true"><i id="qbar"></i></div></div>
+        <fieldset class="qs" data-step="1">
+          <legend tabindex="-1" data-kk="Сізді не мазалайды?">Что беспокоит?</legend>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="problem" value="нет одного зуба"><span data-kk="Бір тіс жоқ">Нет одного зуба</span></label>
+            <label class="opt"><input type="radio" name="problem" value="нет нескольких зубов"><span data-kk="Бірнеше тіс жоқ">Нет нескольких зубов</span></label>
+            <label class="opt"><input type="radio" name="problem" value="нет всех зубов"><span data-kk="Тістердің бәрі жоқ">Нет всех зубов</span></label>
+            <label class="opt"><input type="radio" name="problem" value="коронки или виниры"><span data-kk="Коронка немесе винир">Коронки или виниры</span></label>
+            <label class="opt"><input type="radio" name="problem" value="другое"><span data-kk="Басқа">Другое</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="qs" data-step="2" hidden>
+          <legend tabindex="-1" data-kk="Қай филиал ыңғайлы?">Какой филиал удобнее?</legend>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="branch" value="на Молдагуловой, 30Б/1"><span data-kk="Молдағұлова, 30Б/1">Молдагуловой, 30Б/1</span></label>
+            <label class="opt"><input type="radio" name="branch" value="на Тауелсиздик, 24"><span data-kk="Тәуелсіздік, 24">Тауелсиздик, 24</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="qs" data-step="3" hidden>
+          <legend tabindex="-1" data-kk="Қашан келгіңіз келеді?">Когда хотите прийти?</legend>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="when" value="сегодня или завтра"><span data-kk="Бүгін немесе ертең">Сегодня или завтра</span></label>
+            <label class="opt"><input type="radio" name="when" value="на этой неделе"><span data-kk="Осы аптада">На этой неделе</span></label>
+            <label class="opt"><input type="radio" name="when" value="пока хочу узнать цену"><span data-kk="Әзірге бағасын білгім келеді">Пока просто узнать цену</span></label>
+          </div>
+        </fieldset>
+        <div class="qdone" id="qdone" hidden>
+          <h3 tabindex="-1" data-kk="Дайын! Жауаптарды WhatsApp арқылы жіберіңіз">Готово! Отправьте ответы в WhatsApp</h3>
+          <ul class="qsum" id="qsum"></ul>
+          <div class="cta"><a class="btn btn-gold" id="qwa" data-place="quiz" data-kk="WhatsApp-қа жіберу">Отправить в WhatsApp</a></div>
+        </div>
+        <div class="qnav"><button type="button" class="qback" id="qback" hidden data-kk="Артқа">Назад</button><button type="button" class="btn btn-gold qnext" id="qnext" disabled data-kk="Әрі қарай">Далее</button></div>
+      </form>
+    </div>
+  </section>
+
+  <section class="sec light" id="faq" aria-labelledby="h-faq">
+    <div class="wrap faq-grid">
+      <h2 id="h-faq" data-kk="Жиі қойылатын сұрақтар">Частые вопросы</h2>
+      <div class="faq">
+        <details><summary><span data-kk="Имплант қою ауырта ма?">Больно ли ставить имплант?</span><svg class="i pm" aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="ans"><div><p data-kk-todo>Имплантацию проводят под местной анестезией, во время операции боли нет. Первые дни после может быть отёк и дискомфорт — врач расскажет, как себя вести и что принимать.</p></div></div></details>
+        <details><summary><span data-kk="Имплант қанша уақытқа жарайды?">Сколько служит имплант?</span><svg class="i pm" aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="ans"><div><p data-kk-todo>Срок службы зависит от состояния кости, гигиены, регулярных осмотров и системы импланта. Что ожидать в вашем случае, врач скажет на консультации.</p></div></div></details>
+        <details><summary><span data-kk="Кепілдік қандай?">Какая гарантия?</span><svg class="i pm" aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="ans"><div><p data-kk-todo>Клиника даёт гарантию на имплантацию и лечение.<span data-pending data-guarantee> Срок гарантии: <span data-g>[СРОК ГАРАНТИИ]</span>.</span> Подробные условия уточните у администратора.</p></div></div></details>
+        <details><summary><span data-kk="Сүйек аз болса, имплантация жасауға бола ма?">Если мало кости, можно ли имплантацию?</span><svg class="i pm" aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="ans"><div><p data-kk-todo>Часто можно. Для таких случаев есть методы All-on-6 и Zygoma (скуловые импланты). Подходит ли метод, врач решает по 3D-снимку.</p></div></div></details>
+        <details><summary><span data-kk="Емдеу қанша уақытқа созылады?">Сколько длится лечение?</span><svg class="i pm" aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="ans"><div><p data-kk-todo>Зависит от метода. По All-on-4 и All-on-6 несъёмные зубы ставят в день операции. Классическая имплантация проходит в несколько этапов. Точный план и сроки — после консультации.</p></div></div></details>
+        <details><summary><span data-kk="Бөліп төлеу бар ма?">Есть ли рассрочка?</span><svg class="i pm" aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="ans"><div><p data-kk-todo>Да, есть Kaspi рассрочка 0-0-24. Подробности уточните у администратора.</p></div></div></details>
+        <details><summary><span data-kk="Рентген суреті керек пе?">Нужен ли снимок?</span><svg class="i pm" aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="ans"><div><p data-kk-todo>Да, перед лечением врач смотрит 3D-снимок: по нему видно кость и корни, и по нему составляют план. Если у вас уже есть свежий снимок, возьмите его на консультацию.</p></div></div></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="branches" aria-labelledby="h-br">
+    <div class="wrap">
+      <h2 id="h-br" data-kk="Ақтөбедегі екі филиал">Два филиала в Актобе</h2>
+      <div class="branches">
+        <article class="branch">
+          <h3 data-kk="Молдағұлова даңғылында">На Молдагуловой</h3>
+          <dl class="binfo">
+            <div><dt data-kk="Мекенжай">Адрес</dt><dd data-kk="Әлия Молдағұлова даңғылы, 30Б/1, 1-қабат">Проспект Алии Молдагуловой, 30Б/1, 1 этаж</dd></div>
+            <div data-pending data-hours="moldagulova"><dt data-kk="Жұмыс уақыты">Часы работы</dt><dd data-h>[ЧАСЫ]</dd></div>
+          </dl>
+          <figure class="facade" data-pending data-facade="moldagulova"><img width="800" height="600" alt="Вход в клинику на Молдагуловой, 30Б/1" loading="lazy"><figcaption data-pending><span data-kk-todo>Вход со стороны</span> <span data-fs>[СТОРОНА]</span></figcaption></figure>
+          <div class="links">
+            <a class="tl" data-wa="Здравствуйте! Хочу записаться в филиал на Молдагуловой." data-place="branch-moldagulova"><span data-kk="Осы филиалға жазылу">Записаться в этот филиал</span><svg class="i" aria-hidden="true"><use href="#i-arr"/></svg></a>
+            <a class="tl" href="https://2gis.kz/aktobe/directions/points/%7C57.158268%2C50.290466%3B70000001051174678" target="_blank" rel="noopener"><span data-kk="2ГИС-те бағыт">Маршрут в 2ГИС</span><svg class="i" aria-hidden="true"><use href="#i-arr"/></svg></a>
+          </div>
+        </article>
+        <article class="branch">
+          <h3 data-kk="Тәуелсіздік даңғылында">На Тауелсиздик</h3>
+          <dl class="binfo">
+            <div><dt data-kk="Мекенжай">Адрес</dt><dd data-kk="Тәуелсіздік даңғылы, 24, Алтын Орда ш/а">Проспект Тауелсиздик, 24, мкр Алтын Орда</dd></div>
+            <div data-pending data-hours="tauelsizdik"><dt data-kk="Жұмыс уақыты">Часы работы</dt><dd data-h>[ЧАСЫ]</dd></div>
+          </dl>
+          <figure class="facade" data-pending data-facade="tauelsizdik"><img width="800" height="600" alt="Вход в клинику на Тауелсиздик, 24" loading="lazy"><figcaption data-pending><span data-kk-todo>Вход со стороны</span> <span data-fs>[СТОРОНА]</span></figcaption></figure>
+          <div class="links">
+            <a class="tl" data-wa="Здравствуйте! Хочу записаться в филиал на Тауелсиздик." data-place="branch-tauelsizdik"><span data-kk="Осы филиалға жазылу">Записаться в этот филиал</span><svg class="i" aria-hidden="true"><use href="#i-arr"/></svg></a>
+            <a class="tl" href="https://2gis.kz/aktobe/directions/points/%7C57.153666%2C50.27182" target="_blank" rel="noopener"><span data-kk="2ГИС-те бағыт">Маршрут в 2ГИС</span><svg class="i" aria-hidden="true"><use href="#i-arr"/></svg></a>
+          </div>
+        </article>
+      </div>
+      <div class="contacts">
+        <a class="btn btn-gold" data-wa="Здравствуйте! Хочу записаться на консультацию." data-place="contacts" data-kk="WhatsApp арқылы жазылу">Записаться в WhatsApp</a>
+        <a href="tel:+77470939232"><span data-kk="Колл-орталық, WhatsApp">Колл-центр, WhatsApp</span>+7 747 093 92 32</a>
+        <a href="tel:+77716277733"><span>Ресепшн</span>+7 771 627 77 33</a>
+        <a href="https://www.instagram.com/ns.dent.clinic_aktobe/" target="_blank" rel="noopener"><span>Instagram</span>@ns.dent.clinic_aktobe</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec light2 final" aria-labelledby="h-final">
+    <div class="wrap final-grid">
+      <div>
+        <h2 id="h-final" data-kk="Тегін кеңестен бастаңыз">Начните с бесплатной консультации</h2>
+        <p class="sub" data-kk-todo>Врач осмотрит и предложит план лечения.</p>
+      </div>
+      <div class="cta">
+        <a class="btn btn-gold" data-wa="Здравствуйте! Хочу записаться на бесплатную консультацию." data-place="final" data-kk="WhatsApp арқылы жазылу">Записаться в WhatsApp</a>
+        <a class="call" href="tel:+77470939232"><span data-kk="немесе қоңырау шалыңыз">или позвоните</span> <b class="nw">+7 747 093 92 32</b></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p class="fwarn" data-kk="Қарсы көрсетілімдері бар. Маман кеңесі қажет.">Имеются противопоказания. Необходима консультация специалиста.</p>
+    <div class="fgrid">
+      <div>
+        <b>NS Dent Clinic</b>
+        <span>ТОО «Нур-Стом»</span>
+        <span data-kk="№ 10217DD лицензияны Ақтөбе облысының денсаулық сақтау басқармасы берген">Лицензия № 10217DD выдана Управлением здравоохранения Актюбинской области</span>
+      </div>
+      <div>
+        <a href="tel:+77470939232">+7 747 093 92 32</a><br>
+        <a href="https://www.instagram.com/ns.dent.clinic_aktobe/" target="_blank" rel="noopener">Instagram</a>
+      </div>
+      <div>
+        <a href="privacy.html" data-kk="Құпиялылық саясаты">Политика конфиденциальности</a>
+        <span data-kk-todo>Данные — из Instagram и 2ГИС клиники</span>
+      </div>
+    </div>
+    <p class="f-author">Демо-сайт сделал <a href="https://koveroz.github.io" target="_blank" rel="noopener">Koveroz</a></p>
+  </div>
+</footer>
+
+<aside class="kv" id="kv" hidden aria-label="Об этом сайте">
+  <a href="https://koveroz.github.io" target="_blank" rel="noopener">Демо-сайт от Koveroz</a>
+  <button type="button" id="kv-x" aria-label="Скрыть"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button>
+</aside>
+
+<div class="bar" id="bar">
+  <a class="btn btn-gold" data-wa="Здравствуйте! Хочу записаться на консультацию." data-place="bar" data-kk="WhatsApp арқылы жазылу">Записаться в WhatsApp</a>
+  <a class="btn btn-line" href="tel:+77470939232" data-kk="Қоңырау">Позвонить</a>
+</div>
+
+<script>
+(function(){
+  'use strict';
+  /* ===== Данные клиники. Пусто или 0 = элемент остаётся скрытым (data-pending) ===== */
+  var CONFIG={
+    wa:'77470939232',                 // WhatsApp колл-центра
+    reviewsCount:753,                 // отзывов в 2ГИС (филиал на Молдагуловой, 12.12.2026)
+    prices:{                          // цена «от», ₸, числом: allon4:1500000. 0 = «Стоимость — после осмотра»
+      implant:0, allon4:0, crowns:0, digital:0, braces:0, treat:0, clean:0, white:0
+    },
+    kaspiMonths:24,                   // Kaspi 0-0-24: платёж в месяц = цена / 24
+    hours:{ moldagulova:'', tauelsizdik:'' },   // 'Пн–Сб 9:00–20:00'
+    guarantee:'',                     // срок гарантии словами: 'на импланты — 10 лет'
+    facades:{                         // фото входа: src = 'img/facade-moldagulova.webp' (800×600), side = 'проспекта, справа от аптеки'
+      moldagulova:{src:'',side:''}, tauelsizdik:{src:'',side:''}
+    },
+    videos:[],                        // до двух: {src:'video/1.mp4', poster:'video/1.jpg', title:'Доктор Тарас о коронках'}
+    cases:[],                         // случаи из практики, формат — в TODO.md
+    reviews:[],                       // только настоящие, с согласия пациента: {name:'Айгерим', service:'All-on-4', text:'...'}
+    metrika:''                        // номер счётчика Яндекс Метрики; '' = Метрика не грузится
+  };
+
+  var root=document.documentElement,$=function(s,c){return (c||document).querySelector(s)},$$=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
+  var goals=[];window.__nsd={CONFIG:CONFIG,goals:goals};
+  function unpend(el){if(el)el.removeAttribute('data-pending');}
+
+  /* ===== «All-on-4», «0-0-24», «25+ лет» не разрываются переносом ===== */
+  var NW=/(All-on-\d|0-0-24|\d+\+? (?:лет|года|год|жыл))/;
+  function nwFrag(t){var f=document.createDocumentFragment();t.split(new RegExp(NW.source,'g')).forEach(function(x,i){if(!x)return;if(i%2){var sp=document.createElement('span');sp.className='nw';sp.textContent=x;f.appendChild(sp);}else f.appendChild(document.createTextNode(x));});return f;}
+  (function(){
+    var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:function(n){var p=n.parentNode;if(!p||/^(SCRIPT|STYLE)$/.test(p.nodeName)||(p.closest&&p.closest('.nw')))return NodeFilter.FILTER_REJECT;return NW.test(n.nodeValue)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_SKIP;}}),list=[];
+    while(w.nextNode())list.push(w.currentNode);
+    list.forEach(function(n){n.parentNode.replaceChild(nwFrag(n.nodeValue),n);});
+    $$('[data-kk]').forEach(function(el){var k=el.getAttribute('data-kk');if(NW.test(k))el.setAttribute('data-kk',k.replace(new RegExp(NW.source+'(?![^<]*>)','g'),'<span class="nw">$1</span>'));});
+  })();
+  function pend(el){if(el)el.setAttribute('data-pending','');}
+
+  /* ===== Яндекс Метрика (грузится, только если указан номер) ===== */
+  if(/^\d+$/.test(CONFIG.metrika)){
+    (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();k=e.createElement(t);a=e.getElementsByTagName(t)[0];k.async=1;k.src=r;a.parentNode.insertBefore(k,a)})(window,document,'script','https://mc.yandex.ru/metrika/tag.js','ym');
+    window.ym(+CONFIG.metrika,'init',{clickmap:true,trackLinks:true,accurateTrackBounce:true});
+  }
+  function goal(name,params){goals.push(name);if(window.ym&&CONFIG.metrika)window.ym(+CONFIG.metrika,'reachGoal',name,params||{});}
+
+  /* ===== Цены, часы, гарантия, число отзывов: заполнено — показываем ===== */
+  function fmt(n){return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,' ');}
+  $$('[data-price]').forEach(function(box){
+    var v=+CONFIG.prices[box.getAttribute('data-price')]||0;if(!(v>0))return;
+    $$('[data-p]',box).forEach(function(el){el.textContent=fmt(v);});
+    $$('[data-m]',box).forEach(function(el){el.textContent=fmt(Math.ceil(v/CONFIG.kaspiMonths));});
+    unpend(box);var tbd=box.nextElementSibling;if(tbd&&tbd.classList.contains('tbd'))pend(tbd);
+  });
+  $$('[data-hours]').forEach(function(box){var v=CONFIG.hours[box.getAttribute('data-hours')];if(v){$('[data-h]',box).textContent=v;unpend(box);}});
+  if(CONFIG.guarantee){var g=$('[data-guarantee]');$('[data-g]',g).textContent=CONFIG.guarantee;unpend(g);}
+  $$('[data-facade]').forEach(function(f){
+    var d=CONFIG.facades[f.getAttribute('data-facade')];if(!d||!d.src)return;
+    $('img',f).src=d.src;unpend(f);
+    if(d.side){$('[data-fs]',f).textContent=d.side;unpend($('figcaption',f));}
+  });
+  function plural(n,one,few,many){var a=n%10,b=n%100;return a===1&&b!==11?one:(a>=2&&a<=4&&(b<10||b>=20)?few:many);}
+  var cnt=+CONFIG.reviewsCount||0;
+  $$('[data-fact="count"]').forEach(function(el){el.textContent=cnt;});
+  $$('[data-fact="word"]').forEach(function(el){var w=plural(cnt,'отзыв','отзыва','отзывов');el.textContent=el.textContent.replace(/^отзыв(а|ов)?/,w);});
+
+  /* ===== Отзывы: блок появляется только с настоящими отзывами (выводятся как текст, без HTML) ===== */
+  if(CONFIG.reviews&&CONFIG.reviews.length){
+    var box=$('#revs');box.textContent='';
+    CONFIG.reviews.forEach(function(r){
+      var f=document.createElement('figure'),p=document.createElement('p'),c=document.createElement('figcaption'),b=document.createElement('b');
+      f.className='rcard';p.textContent='«'+String(r.text||'')+'»';b.textContent=String(r.name||'');
+      c.appendChild(b);c.appendChild(document.createTextNode(String(r.service||'')));f.appendChild(p);f.appendChild(c);box.appendChild(f);
+    });
+    unpend($('#reviews'));$$('a[href="#reviews"]').forEach(unpend);
+  }
+
+  /* ===== Случаи из практики: карточки по шаблону ===== */
+  if(CONFIG.cases&&CONFIG.cases.length){
+    var cbox=$('#cases'),tpl=$('#case-tpl');
+    CONFIG.cases.forEach(function(c){
+      var n=tpl.content.cloneNode(true);
+      ['age','task','done','term'].forEach(function(k){var el=n.querySelector('[data-f="'+k+'"]');el.textContent=String(c[k]||'');if(!c[k])el.parentNode.remove();});
+      var ib=n.querySelector('[data-f="before"]'),ia=n.querySelector('[data-f="after"]');
+      ib.src=c.before;ia.src=c.after;ib.alt='До лечения: '+String(c.task||'');ia.alt='После: '+String(c.done||'');
+      if(c.w&&c.h){ib.width=ia.width=c.w;ib.height=ia.height=c.h;}
+      cbox.appendChild(n);
+    });
+    unpend(cbox);
+  }
+
+  /* ===== Видео: свой плеер; файл грузится только по нажатию «Смотреть» ===== */
+  if(CONFIG.videos&&CONFIG.videos.length){
+    var vsec=$('#video'),vids=[];
+    $$('.vid',vsec).forEach(function(f,i){
+      var d=CONFIG.videos[i];if(!d||!d.src){f.remove();return;}
+      var v=$('video',f),b=$('.vplay',f),t=$('[data-vt]',f);vids.push(v);
+      if(d.poster)v.poster=d.poster;
+      t.textContent=String(d.title||'');b.setAttribute('aria-label','Смотреть видео'+(d.title?': '+d.title:''));
+      b.addEventListener('click',function(){
+        if(!v.getAttribute('src'))v.src=d.src;
+        vids.forEach(function(o){if(o!==v)o.pause();});
+        v.controls=true;b.hidden=true;v.play().catch(function(){});goal('video_play',{i:i});
+      });
+    });
+    unpend(vsec);
+  }
+
+  /* ===== WhatsApp: готовый текст + откуда пришёл посетитель (utm_source) ===== */
+  var utm='';
+  try{
+    var q=new URLSearchParams(location.search).get('utm_source');
+    if(q){q=q.replace(/[^\w.\-]/g,'').slice(0,40);if(q)sessionStorage.setItem('nsd_utm',q);}
+    utm=q||sessionStorage.getItem('nsd_utm')||'';
+  }catch(e){}
+  function waHref(text){return 'https://wa.me/'+CONFIG.wa+'?text='+encodeURIComponent(text+(utm?'\n\nИсточник: '+utm:''));}
+  $$('[data-wa]').forEach(function(a){a.href=waHref(a.getAttribute('data-wa'));a.target='_blank';a.rel='noopener';});
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a');if(!a)return;
+    if(a.hasAttribute('data-wa')||a.id==='qwa')goal(a.id==='qwa'?'quiz_wa':'wa_click',{place:a.getAttribute('data-place')||''});
+    else if(a.protocol==='tel:')goal('tel_click');
+  },true);
+
+  /* ===== Казахская версия (каркас): data-kk у элемента = перевод ===== */
+  var lang='ru',langBtn=$('#lang');
+  function setLang(l){
+    lang=l==='kk'?'kk':'ru';
+    root.lang=lang;root.setAttribute('data-lang',lang);
+    $$('[data-kk]').forEach(function(el){
+      if(!el.hasAttribute('data-ru'))el.setAttribute('data-ru',el.innerHTML);
+      el.innerHTML=lang==='kk'?el.getAttribute('data-kk'):el.getAttribute('data-ru');
+    });
+    langBtn.textContent=lang==='kk'?'РУС':'ҚАЗ';
+    langBtn.setAttribute('lang',lang==='kk'?'ru':'kk');
+    langBtn.setAttribute('aria-label',lang==='kk'?'РУС, перейти на русский':'ҚАЗ, қазақ тіліне ауысу');
+    $('#burger').setAttribute('aria-label',lang==='kk'?'Мәзір':'Меню');
+    $$('[data-al-kk]').forEach(function(b){b.setAttribute('aria-label',b.getAttribute(lang==='kk'?'data-al-kk':'data-al-ru'));});
+    capRender();
+    try{localStorage.setItem('nsd_lang',lang);}catch(e){}
+    qRender();
+  }
+  langBtn.addEventListener('click',function(){setLang(lang==='kk'?'ru':'kk');goal('lang_change',{lang:lang});});
+
+  /* ===== Меню на телефоне ===== */
+  var burger=$('#burger'),menu=$('#menu'),menuOpen=false,bar=$('#bar');
+  function setMenu(open,refocus){
+    menuOpen=open;burger.setAttribute('aria-expanded',String(open));menu.classList.toggle('open',open);root.classList.toggle('menu-open',open);updBar();
+    if(open){var f=$('a',menu);setTimeout(function(){f.focus();},30);}
+    else if(refocus)burger.focus();
+  }
+  burger.addEventListener('click',function(){setMenu(!menuOpen,false);});
+  menu.addEventListener('click',function(e){if(e.target.closest('a'))setMenu(false,false);});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&menuOpen)setMenu(false,true);});
+  document.addEventListener('click',function(e){if(menuOpen&&!menu.contains(e.target)&&!burger.contains(e.target))setMenu(false,false);});
+  if(window.matchMedia){var mq=matchMedia('(min-width:1180px)');var onMq=function(){if(mq.matches&&menuOpen)setMenu(false,false);};mq.addEventListener?mq.addEventListener('change',onMq):mq.addListener(onMq);}
+
+  /* ===== Нижняя панель: не видна на первом экране, у финального блока и подвала ===== */
+  var vis=[];
+  function updBar(){if(bar)bar.classList.toggle('on',vis.length===0&&!menuOpen);}
+  if('IntersectionObserver' in window&&bar){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){var i=vis.indexOf(e.target);if(e.isIntersecting){if(i<0)vis.push(e.target);}else if(i>=0)vis.splice(i,1);});
+      updBar();
+    });
+    [$('.hero .cta'),$('.final'),$('.foot')].forEach(function(t){if(t)io.observe(t);});
+  }
+
+  /* ===== Значок «Демо-сайт от Koveroz»: не на первом экране и не у подвала; закрыли — больше не показываем ===== */
+  var kv=$('#kv'),kvOff=false;
+  try{kvOff=localStorage.getItem('nsd_kv')==='off';}catch(e){}
+  if(kv&&!kvOff){
+    kv.hidden=false;
+    if('IntersectionObserver' in window){
+      var kvVis=[];
+      var kio=new IntersectionObserver(function(es){
+        es.forEach(function(e){var i=kvVis.indexOf(e.target);if(e.isIntersecting){if(i<0)kvVis.push(e.target);}else if(i>=0)kvVis.splice(i,1);});
+        kv.classList.toggle('on',kvVis.length===0);
+      });
+      [$('.hero'),$('.foot')].forEach(function(t){if(t)kio.observe(t);});
+    }else kv.classList.add('on');
+  }
+  $('#kv-x').addEventListener('click',function(){kv.hidden=true;try{localStorage.setItem('nsd_kv','off');}catch(e){}});
+
+  /* ===== До / после: несколько ползунков на странице ===== */
+  function BA(el,start){
+    var hd=$('.ba-handle',el),pos=start==null?50:start,drag=null;
+    function setPos(p){pos=Math.max(0,Math.min(100,p));el.style.setProperty('--pos',pos+'%');hd.setAttribute('aria-valuenow',String(Math.round(pos)));hd.setAttribute('aria-valuetext','Видно до лечения: '+Math.round(pos)+'%');}
+    function pct(e){var r=el.getBoundingClientRect();return (e.clientX-r.left)/r.width*100;}
+    el.addEventListener('pointerdown',function(e){
+      if(e.button>0||(e.target.closest&&e.target.closest('.ba-show')))return;
+      var onHandle=e.target.closest&&e.target.closest('.ba-handle');
+      drag={id:e.pointerId,x:e.clientX,y:e.clientY,on:e.pointerType==='mouse'||!!onHandle,tap:true};
+      if(drag.on){try{el.setPointerCapture(e.pointerId);}catch(_){}if(!onHandle)setPos(pct(e));if(e.pointerType==='mouse')e.preventDefault();}
+    });
+    el.addEventListener('pointermove',function(e){
+      if(!drag||e.pointerId!==drag.id)return;
+      if(!drag.on){
+        var dx=Math.abs(e.clientX-drag.x),dy=Math.abs(e.clientY-drag.y);
+        if(dx>6&&dx>dy){drag.on=true;drag.tap=false;try{el.setPointerCapture(e.pointerId);}catch(_){}}
+        else if(dy>8){drag=null;return;}
+        else return;
+      }
+      drag.tap=false;setPos(pct(e));
+    });
+    el.addEventListener('pointerup',function(e){if(drag&&e.pointerId===drag.id){if(drag.tap&&!drag.on)setPos(pct(e));drag=null;}});
+    el.addEventListener('pointercancel',function(){drag=null;});
+    hd.addEventListener('keydown',function(e){
+      var k=e.key,step=e.shiftKey?10:5,n=null;
+      if(k==='ArrowLeft'||k==='ArrowDown')n=pos-step;else if(k==='ArrowRight'||k==='ArrowUp')n=pos+step;
+      else if(k==='PageDown')n=pos-10;else if(k==='PageUp')n=pos+10;else if(k==='Home')n=0;else if(k==='End')n=100;
+      if(n!==null){e.preventDefault();setPos(n);}
+    });
+    setPos(pos);
+    return {setPos:setPos};
+  }
+
+  /* ===== «Показать до»: снимает размытие со всех клинических фото до конца сессии ===== */
+  document.addEventListener('click',function(e){
+    var b=e.target.closest&&e.target.closest('.ba-show');if(!b)return;
+    root.removeAttribute('data-before');
+    try{sessionStorage.setItem('nsd_before','1');}catch(_){}
+    var box=b.closest('.ba'),hd=box&&$('.ba-handle',box);
+    if(hd)hd.focus({preventScroll:true});
+    goal('show_before');
+  });
+
+  /* работы: 4 случая; срок, которого клиника не дала, не показываем */
+  /* мягкие сначала: улыбка с губами, без расширителя; самые тяжёлые «до» — в конце */
+  var CASES=[
+    {b:'img/ba2-before.webp',a:'img/ba2-after.webp',w:674,h:395,t:'All-on-6 с коронками из диоксида циркония',s:'',tk:'Цирконий диоксиді коронкаларымен All-on-6',sk:'',alt:'All-on-6 с коронками из диоксида циркония'},
+    {b:'img/ba3-before.webp',a:'img/ba3-after.webp',w:683,h:354,t:'All-on-4 на верхней челюсти',s:'',tk:'Жоғарғы жаққа All-on-4',sk:'',alt:'All-on-4 на верхней челюсти'},
+    {b:'img/ba5-before.webp',a:'img/ba5-after.webp',w:681,h:393,t:'Протезирование на имплантах по методу All-on-4',s:'',tk:'All-on-4 әдісімен импланттарға протездеу',sk:'',alt:'All-on-4'},
+    {b:'img/ba1-before.webp',a:'img/ba1-after.webp',w:660,h:413,t:'Протезирование на имплантах по методу All-on-6',s:'Срок: зубы за 1 день',tk:'All-on-6 әдісімен импланттарға протездеу',sk:'Мерзімі: бір күнде тістер',alt:'All-on-6'}
+  ];
+  var works=BA($('#ba'),20),imA=$('#ba-after'),imB=$('#ba-before'),cap=$('#ba-cap'),cur=0;
+  function capRender(){
+    var c=CASES[cur],t=lang==='kk'?c.tk:c.t,s=lang==='kk'?c.sk:c.s;cap.textContent='';
+    var b=document.createElement('b');b.appendChild(nwFrag(t));cap.appendChild(b);
+    if(s){var sp=document.createElement('span');sp.appendChild(nwFrag(s));cap.appendChild(sp);}
+  }
+  function show(i){
+    cur=i;var c=CASES[i];
+    imA.src=c.a;imB.src=c.b;imA.width=imB.width=c.w;imA.height=imB.height=c.h;
+    imA.alt='После: '+c.alt+', несъёмные зубы на имплантах';imB.alt='До лечения: тот же пациент перед протезированием '+c.alt;
+    $$('#ba-tabs button').forEach(function(b){b.setAttribute('aria-pressed',String(+b.getAttribute('data-i')===i));});
+    works.setPos(20);capRender();
+  }
+  $('#ba-tabs').addEventListener('click',function(e){var b=e.target.closest('button');if(b)show(+b.getAttribute('data-i'));});
+
+  /* ===== Врачи: стрелки ленты (листается до 1000 px, на ПК сетка — стрелки скрыты в CSS) ===== */
+  (function(){
+    var box=$('.strip-box');if(!box)return;
+    var st=$('.strip',box),prev=$('.strip-nav.prev',box),next=$('.strip-nav.next',box),raf=0,rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)');
+    function step(){var d=$('.doc',st);return d?d.getBoundingClientRect().width+(parseFloat(getComputedStyle(st).columnGap)||0):st.clientWidth*.8;}
+    function set(b,off){if(off&&document.activeElement===b){var o=b===prev?next:prev;(o.classList.contains('is-off')?st:o).focus();}b.classList.toggle('is-off',off);}
+    function upd(){raf=0;var max=st.scrollWidth-st.clientWidth;set(prev,st.scrollLeft<=2);set(next,max<=2||st.scrollLeft>=max-2);}
+    function q(){if(!raf)raf=requestAnimationFrame(upd);}
+    function go(dir){st.scrollBy({left:dir*step(),behavior:rm&&rm.matches?'auto':'smooth'});}
+    prev.addEventListener('click',function(){go(-1);});
+    next.addEventListener('click',function(){go(1);});
+    st.addEventListener('scroll',q,{passive:true});addEventListener('resize',q);upd();
+  })();
+
+  /* ===== Вопросы: плавное открытие (без анимации при «уменьшить движение») ===== */
+  var calm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)');
+  $$('.faq details').forEach(function(d){
+    var s=$('summary',d),a=$('.ans',d),anim=null;
+    s.addEventListener('click',function(e){
+      if(calm&&calm.matches||!a.animate)return;
+      e.preventDefault();
+      var from=anim?a.getBoundingClientRect().height:null;
+      if(anim){anim.cancel();anim=null;}
+      if(!d.open||d.classList.contains('closing')){
+        d.classList.remove('closing');d.open=true;
+        anim=a.animate([{height:(from===null?0:from)+'px'},{height:a.scrollHeight+'px'}],{duration:260,easing:'cubic-bezier(.2,.7,.2,1)'});
+        anim.onfinish=function(){anim=null;};
+      }else{
+        d.classList.add('closing');
+        anim=a.animate([{height:(from===null?a.offsetHeight:from)+'px'},{height:'0px'}],{duration:180,easing:'cubic-bezier(.4,0,1,1)'});
+        anim.onfinish=function(){anim=null;d.open=false;d.classList.remove('closing');};
+      }
+    });
+  });
+
+  /* ===== Квиз «Запишитесь за 3 шага» ===== */
+  var qf=$('#qform'),qStep=1,steps=$$('.qs',qf),qdone=$('#qdone'),qback=$('#qback'),qnext=$('#qnext'),QN=['problem','branch','when'],qstep=$('#qstep'),qbar=$('#qbar'),qwa=$('#qwa');
+  var QLAB={ru:{problem:'Что беспокоит',branch:'Филиал',when:'Когда',step:function(n){return 'Шаг '+n+' из 3';},done:'Ответы готовы'},
+            kk:{problem:'Не мазалайды',branch:'Филиал',when:'Қашан',step:function(n){return 'Қадам '+n+' / 3';},done:'Жауаптар дайын'}};
+  function picked(name){return $('input[name="'+name+'"]:checked',qf);}
+  function qRender(){
+    var L=QLAB[lang];
+    steps.forEach(function(fs){fs.hidden=+fs.getAttribute('data-step')!==qStep;});
+    qdone.hidden=qStep!==4;qback.hidden=qStep===1;qnext.hidden=qStep===4;qnext.disabled=qStep<4&&!picked(QN[qStep-1]);
+    qstep.textContent=qStep===4?L.done:L.step(qStep);
+    qbar.style.width=(Math.min(qStep,3)/3*100)+'%';
+    if(qStep===4){
+      var ul=$('#qsum');ul.textContent='';
+      ['problem','branch','when'].forEach(function(n){var r=picked(n);if(!r)return;var li=document.createElement('li'),a=document.createElement('span'),b=document.createElement('b');a.textContent=L[n];b.textContent=r.parentNode.textContent.trim();li.appendChild(a);li.appendChild(b);ul.appendChild(li);});
+      var p=picked('problem'),br=picked('branch'),w=picked('when');
+      var text='Здравствуйте! Пишу с сайта.\nЧто беспокоит: '+(p?p.value:'')+'\nФилиал: '+(br?br.value:'')+'\nКогда: '+(w?w.value:'')+'\nПодскажите, пожалуйста, врача и свободное время.';
+      qwa.href=waHref(text);qwa.target='_blank';qwa.rel='noopener';
+    }
+  }
+  function qGo(n,focus){
+    qStep=n;qRender();goal(n===4?'quiz_done':'quiz_step_'+n);
+    if(focus){var t=n===4?$('h3',qdone):$('.qs[data-step="'+n+'"] legend',qf);if(t)t.focus({preventScroll:true});}
+  }
+  /* пальцем или мышью: выбрал ответ — сразу следующий шаг; клавиатурой: стрелки выбирают, Enter или «Далее» — дальше */
+  qf.addEventListener('change',function(){if(qStep<4)qnext.disabled=!picked(QN[qStep-1]);});
+  qf.addEventListener('click',function(e){
+    /* клик пальцем/мышью приходит на подпись; клавиатура и повторный клик браузера — на сам input, их пропускаем */
+    var lab=e.target.closest&&e.target.closest('label.opt');if(!lab||e.target.tagName==='INPUT')return;
+    var s=+lab.closest('.qs').getAttribute('data-step');
+    setTimeout(function(){if(qStep===s)qGo(s+1,true);},220);
+  });
+  qf.addEventListener('keydown',function(e){
+    if(e.key==='Enter'&&e.target.matches('input[type="radio"]')){e.preventDefault();if(qStep<4&&picked(QN[qStep-1]))qGo(qStep+1,true);}
+  });
+  qnext.addEventListener('click',function(){if(qStep<4&&picked(QN[qStep-1]))qGo(qStep+1,true);});
+  qf.addEventListener('submit',function(e){e.preventDefault();});
+  qback.addEventListener('click',function(){if(qStep>1)qGo(qStep-1,true);});
+
+  /* старт */
+  var startLang='ru';
+  try{var ql=new URLSearchParams(location.search).get('lang');startLang=ql==='kk'||ql==='ru'?ql:(localStorage.getItem('nsd_lang')||'ru');}catch(e){}
+  setLang(startLang);
+  show(0);
+})();
+</script>
+<!-- ИНТРО логотипа (из nsdent-intro.html): DEMO = false — 1 раз за сессию -->
+<script>
+{
+  const DEMO = false;     // false — интро показывается 1 раз за сессию (true — при каждой загрузке)
+  const KEY = 'nsd_intro_seen';
+  const HOLD = 1650;      // мс от старта до перелёта в шапку
+  const FLY = 560;        // длительность перелёта
+  const SVGNS = 'http://www.w3.org/2000/svg';
+  const brand = document.querySelector('.brand');
+  const hMark = brand.querySelector('.mark');
+  const hWord = brand.querySelector('.word');
+  let running = false;
+
+  const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const seen = () => { try { return sessionStorage.getItem(KEY) === '1'; } catch (e) { return false; } };
+  const remember = () => { try { sessionStorage.setItem(KEY, '1'); } catch (e) {} };
+  const backNav = () => (performance.getEntriesByType('navigation')[0] || {}).type === 'back_forward';
+  const el = (tag, attrs) => { const n = document.createElementNS(SVGNS, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); return n; };
+  // кривая Безье как в CSS: ease(x1,y1,x2,y2)(t) -> 0..1
+  const ease = (x1, y1, x2, y2) => (t) => {
+    const b = (a, c, u) => 3 * a * u * (1 - u) ** 2 + 3 * c * u * u * (1 - u) + u ** 3;
+    let lo = 0, hi = 1, u = t;
+    for (let i = 0; i < 24; i++) { u = (lo + hi) / 2; if (b(x1, x2, u) < t) lo = u; else hi = u; }
+    return b(y1, y2, u);
+  };
+  // кадры перелёта из прямоугольника a в b: отдельные кривые для X, Y и масштаба
+  const path = (a, b, ex, ey, es, n = 30) => Array.from({ length: n + 1 }, (_, i) => {
+    const t = i / n, s = 1 + (b.width / a.width - 1) * es(t);
+    return { transform: `translate(${(b.left - a.left) * ex(t)}px, ${(b.top - a.top) * ey(t)}px) scale(${s})` };
+  });
+  const div = (cls) => { const d = document.createElement('div'); d.className = cls; return d; };
+
+  function build() {
+    const ov = div('intro'); ov.setAttribute('aria-hidden', 'true');
+    const bg = div('intro-bg'), box = div('intro-logo');
+    const m = hMark.cloneNode(true), w = hWord.cloneNode(true);
+    m.querySelector('.tooth').setAttribute('pathLength', '1');
+
+    // NSDENT: маска-шторка слева направо + блик, обрезанный по буквам
+    const nsd = w.querySelector('.nsd');
+    const defs = el('defs', {});
+    const wipe = el('clipPath', { id: 'nsd-i-wipe' });
+    wipe.append(el('rect', { class: 'nsd-clip', x: 108, y: 590, width: 1016, height: 200 }));
+    const letters = el('clipPath', { id: 'nsd-i-letters' });
+    nsd.querySelectorAll('path').forEach(p => letters.append(p.cloneNode()));
+    defs.append(wipe, letters); w.prepend(defs);
+    nsd.setAttribute('clip-path', 'url(#nsd-i-wipe)');
+    const sheenG = el('g', { 'clip-path': 'url(#nsd-i-letters)' });
+    sheenG.append(el('rect', { class: 'sheen', x: 108, y: 590, width: 190, height: 200, fill: 'url(#nsd-sheen)', transform: 'skewX(-18)' }));
+    nsd.after(sheenG);
+
+    box.append(m, w); ov.append(bg, box);
+    return { ov, bg, m, w };
+  }
+
+  function run(force) {
+    if (running) return;
+    if (!force && (reduced() || seen() || location.hash || backNav())) return;
+    running = true;
+    window.scrollTo(0, 0);
+    const { ov, bg, m, w } = build();
+    brand.classList.add('is-hidden');
+    document.documentElement.style.overflow = 'hidden';
+    document.body.appendChild(ov);
+    requestAnimationFrame(() => requestAnimationFrame(() => ov.classList.add('play')));
+
+    let flown = false, timer;
+    const fly = (dur) => {
+      if (flown) return; flown = true;
+      clearTimeout(timer);
+      ov.getAnimations({ subtree: true }).forEach(a => a.finish());   // при пропуске сразу финальный кадр
+      const r = (n) => n.getBoundingClientRect();
+      const a1 = r(m), b1 = r(hMark), a2 = r(w), b2 = r(hWord);
+      // зуб летит по дуге: быстро уменьшается и уходит влево, опускается позже — не наезжает на надпись
+      const p1 = m.animate(path(a1, b1, ease(.2, 0, .05, 1), ease(.6, 0, .3, 1), ease(.25, 0, .1, 1)), { duration: dur, fill: 'forwards' }).finished;
+      const p3 = w.animate(path(a2, b2, ease(.62, 0, .25, 1), ease(.5, 0, .2, 1), ease(.5, 0, .2, 1)), { duration: dur, fill: 'forwards' }).finished;
+      bg.animate([{ opacity: 1 }, { opacity: 0 }], { duration: dur * .85, delay: dur * .15, easing: 'ease', fill: 'forwards' });
+      Promise.all([p1, p3]).then(() => {
+        brand.classList.remove('is-hidden');
+        ov.remove();
+        document.documentElement.style.overflow = '';
+        removeEventListener('keydown', skip);
+        running = false;
+        remember();
+      });
+    };
+    const skip = () => fly(320);
+    timer = setTimeout(() => fly(FLY), HOLD);
+    ov.addEventListener('pointerdown', skip, { once: true });
+    addEventListener('keydown', skip, { once: true });
+  }
+
+  const replay = document.getElementById('replay');   // кнопки повтора на сайте нет
+  if (replay) replay.addEventListener('click', () => run(true));
+  run(DEMO);
+}
+</script>
+</body>
+</html>
