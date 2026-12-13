@@ -37,6 +37,8 @@
 <script>
 /* до отрисовки, чтобы ничего не мигало: размытие фото «до» (снимается кнопкой на сессию) и отладочные метки [KZ] */
 (function(){var r=document.documentElement,shown=false;try{shown=sessionStorage.getItem('nsd_before')==='1';}catch(e){}if(!shown)r.setAttribute('data-before','blur');try{if(new URLSearchParams(location.search).get('kz-todo')==='1')r.setAttribute('data-kztodo','on');}catch(e){}})();
+// интро логотипа: условия как в его скрипте (первый заход за сессию, без якоря, не «Назад», без «уменьшить движение») — закрываем экран чёрной шторкой до первой отрисовки
+(function(){try{var n=(performance.getEntriesByType('navigation')[0]||{}).type;if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&sessionStorage.getItem('nsd_intro_seen')!=='1'&&!location.hash&&n!=='back_forward')document.documentElement.classList.add('intro-wait');}catch(e){}})();
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -489,6 +491,9 @@ html[data-author="off"] .kv,html[data-author="off"] .f-author{display:none}
 .intro{position:fixed;inset:0;z-index:100;display:grid;place-items:center;cursor:pointer;
   --W:min(76vw,460px)}                       /* ширина надписи в интро; всё остальное считается от неё */
 .intro-bg{position:absolute;inset:0;background:#000}
+/* шторка до запуска интро: его скрипт стоит в конце страницы, а браузер успевает нарисовать страницу раньше. Снимает скрипт интро; через 2,5 с — сама (медленная сеть или сбой): тогда интро уже не играет */
+html.intro-wait body::after{content:"";position:fixed;inset:0;z-index:99;background:#000;animation:nsd-wait-off 0s 2.5s forwards}
+@keyframes nsd-wait-off{to{visibility:hidden}}
 .intro-logo{position:relative;display:flex;flex-direction:column;align-items:center;width:var(--W)}
 /* пропорции как на аватарке клиники: зуб = 330/1016 ширины надписи, зазор = 50/1016 */
 .intro-logo .mark{width:calc(var(--W) * 330 / 1016);margin-left:calc(var(--W) * -22 / 1016);height:auto;display:block}
@@ -1299,6 +1304,7 @@ html[data-author="off"] .kv,html[data-author="off"] .f-author{display:none}
   const seen = () => { try { return sessionStorage.getItem(KEY) === '1'; } catch (e) { return false; } };
   const remember = () => { try { sessionStorage.setItem(KEY, '1'); } catch (e) {} };
   const backNav = () => (performance.getEntriesByType('navigation')[0] || {}).type === 'back_forward';
+  const late = () => performance.now() > 2500;   // медленная сеть: шторка уже снялась, человек видит сайт — интро поверх не запускаем
   const el = (tag, attrs) => { const n = document.createElementNS(SVGNS, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); return n; };
   // кривая Безье как в CSS: ease(x1,y1,x2,y2)(t) -> 0..1
   const ease = (x1, y1, x2, y2) => (t) => {
@@ -1340,6 +1346,7 @@ html[data-author="off"] .kv,html[data-author="off"] .f-author{display:none}
   function run(force) {
     if (running) return;
     if (!force && (reduced() || seen() || location.hash || backNav())) return;
+    if (!force && late()) { remember(); return; }
     running = true;
     window.scrollTo(0, 0);
     const { ov, bg, m, w } = build();
@@ -1377,6 +1384,7 @@ html[data-author="off"] .kv,html[data-author="off"] .f-author{display:none}
   const replay = document.getElementById('replay');   // кнопки повтора на сайте нет
   if (replay) replay.addEventListener('click', () => run(true));
   run(DEMO);
+  document.documentElement.classList.remove('intro-wait');   // оверлей интро уже на месте (или интро не нужно) — шторку снимаем
 }
 </script>
 </body>
